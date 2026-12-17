@@ -1,3 +1,21 @@
 # Waypoints Components
 
-Reusable educational components for Learning Waypoints.
+Host-independent educational components for Learning Waypoints. App Builder and Tutorials own their own adapters, configuration, learning content, and distribution. Components do not depend on either host.
+
+## Version 0.1.0
+
+- `src/linear-graph.js`: register `wp-linear-graph` with `registerLinearGraph(JXG)`; give the element a nonzero height. Supply JSXGraph 1.14.0 and its CSS locally. Set `slope` and `intercept` as attributes/properties; call `evaluate(x)`; listen for `slope-change` (`detail.slope`).
+- `src/reading-analysis/widget.js`: selected-sentence evidence question (HAX Reading Analysis 26.12.0). Build the sandboxable, self-contained `dist/reading-analysis.html` with `npm ci && npm run build`. Replace `__WP_READING_CONFIG__` with JSON (escape `<` as `\\u003c`): `question`, `sentences` (distinct single sentences), `answer` (zero-based). Sends `attempts`, `correct`, `result`; accepts `question` (string) and `retry` (true). Use an iframe with `sandbox="allow-scripts"`, without same-origin permission. No student selected text or xAPI record is forwarded. The bundle includes local fonts and icons and a restrictive CSP; it is optional, not included in every app.
+- `src/component-adapter.js`: primitive-only named messages and component events. Hosts must check `event.source` against their actual iframe and allowlist message names.
+
+## Distribution
+
+Consumers vendor the required asset locally from a specific commit and record its SHA-256. This avoids runtime CDN/network dependencies and lets each host upgrade independently. Build from the committed lockfile, verify hashes in `manifest.json`, and run the consumer's own integration tests. Do not edit vendored files in a consumer. There is no automatic release or publishing workflow.
+
+## Licence and provenance
+
+Original Learning Waypoints code retains the PolyForm Noncommercial 1.0.0 licence and copyright notice from `waypoints-tools`. HAX Reading Analysis and its dependencies retain their upstream licences; the generated HTML includes the HAX Apache-2.0 and font OFL notices, and esbuild preserves inline legal notices. JSXGraph 1.14.0 is supplied by the host under its upstream licence. This migration does not relicense any existing code.
+
+Initial source and known working artifact originate from `waypoints-tools` commit `c492af329f4ca84b82bb4507c717c996f0c4e0f2`. The reading adapter now implements its primitive-value contract locally, independent of App Builder.
+
+`src/compat/embed-bridge.js` is a frozen copy of the original bridge module, retained as a private build input to reproduce the exact tested reading HTML byte for byte. Only its primitive validator is imported by the component; the unused App Builder-specific helpers are tree-shaken. It is not a public component API.
