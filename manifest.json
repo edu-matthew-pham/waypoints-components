@@ -1,7 +1,8 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "assets": {
     "src/linear-graph.js": "cf35d70a36ce462cb905757889ecd62a5e41c03ef96073a869c2f4eabe0025f7",
-    "dist/reading-analysis.html": "0fdbfdb1f7dd5ef18981f04965afaaa18ec5f649c6737dd0bc89bf26442b8d97"
+    "dist/reading-analysis.html": "0fdbfdb1f7dd5ef18981f04965afaaa18ec5f649c6737dd0bc89bf26442b8d97",
+    "src/number-line.js": "6d49ce5922887159b464d8eb5c67c18383301196827256663b708e749b12989f"
   }
 }
