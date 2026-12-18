@@ -2,9 +2,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node tools/build-reading-widget.mjs",
+    "build": "node tools/build-reading-widget.mjs && node tools/build-number-line.mjs",
     "test": "node --test test/*.test.mjs",
-    "test:browser": "node test/number-line.browser.mjs"
+    "test:browser": "node test/number-line.browser.mjs && node test/number-line-embed.browser.mjs"
   },
   "devDependencies": {
     "@haxtheweb/reading-analysis": "26.12.0",
@@ -17,5 +17,5 @@
     "jsxgraph": "1.14.0"
   },
   "name": "@learning-waypoints/components",
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

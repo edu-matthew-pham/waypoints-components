@@ -1,5 +1,5 @@
 import { build } from 'esbuild';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const packageFile = (name, file) => new URL('node_modules/@haxtheweb/' + name + '/' + file, root);
@@ -41,5 +41,6 @@ ${(haxLicense + '\n' + licenses).replace(/-->/g, '-- >')}
 </head><body><main></main>
 <script type="application/json" id="reading-config">__WP_READING_CONFIG__</script>
 <script type="module">${script}</script></body></html>`;
+mkdirSync(new URL('dist/', root), { recursive: true });
 writeFileSync(new URL('dist/reading-analysis.html', root), html);
 console.log('dist/reading-analysis.html: ' + Math.round(Buffer.byteLength(html) / 1024) + ' KB (optional)');

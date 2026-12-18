@@ -2,10 +2,15 @@
 
 Host-independent educational components for Learning Waypoints. App Builder and Tutorials own their own adapters, configuration, learning content, and distribution. Components do not depend on either host.
 
-## Version 0.2.0
+## Version 0.3.0
+
+- `dist/number-line.html`: optional self-contained sandboxed Embed distribution. Build with `npm ci && npm run build`; replace the `__WP_NUMBER_LINE_CONFIG__` marker with escaped JSON (`min`, `max`, `step`, `value`, `label`, `points`). Sends a numeric `value` on user movement; accepts `set_value` (number), clamps/snaps and reports the resulting value. Only accepts messages from its actual parent window. No network connections, storage or external assets. Use `sandbox="allow-scripts"`.
+- A fresh checkout now creates `dist/` during the reading build. Graph, reading and native number-line assets are unchanged from 0.2.0.
+
+## Native number-line component (from 0.2.0)
 
 - `src/number-line.js`: native, dependency-free `wp-number-line`; call `registerNumberLine()`. Set `min`, `max`, `step`, `value`, and `label` as attributes/properties (label as an attribute). Set `points` to an array of `{label, value}` objects for up to eight fixed points. The movable point snaps from `min` by `step` and reports `value-change` (`detail.value`) only on user input. The native slider supports keyboard and touch. See `demo/number-line.html`.
-- This is an independently tested prototype of the small common subset of Tutorials’ established board, not a replacement for its multi-point dragging, arithmetic jumps, BCE/CE dates or fraction formatting. Neither host consumes version 0.2.0 yet.
+- This is an independently tested prototype of the small common subset of Tutorials’ established board, not a replacement for its multi-point dragging, arithmetic jumps, BCE/CE dates or fraction formatting. The richer existing number-line board remains available in Tutorials.
 
 ## Existing components (from 0.1.0)
 
@@ -25,4 +30,4 @@ Initial source and known working artifact originate from `waypoints-tools` commi
 
 `src/compat/embed-bridge.js` is a frozen copy of the original bridge module, retained as a private build input to reproduce the exact tested reading HTML byte for byte. Only its primitive validator is imported by the component; the unused App Builder-specific helpers are tree-shaken. It is not a public component API.
 
-Browser test (with Playwright Chromium installed or `CHROMIUM_PATH` set): `npm run test:browser`. The graph and reading assets in version 0.2.0 remain unchanged; the host integrations are pinned to 0.1.0 until deliberately upgraded.
+Browser test (with Playwright Chromium installed or `CHROMIUM_PATH` set): `npm run test:browser`. The graph and reading assets remain unchanged. Each host pins the chosen source commit and SHA-256.
