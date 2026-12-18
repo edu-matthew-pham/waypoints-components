@@ -2,11 +2,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node tools/build-reading-widget.mjs && node tools/build-number-line.mjs",
+    "build": "node tools/build-reading-widget.mjs && node tools/build-number-line.mjs && node tools/build-image-dropzone.mjs",
     "test": "node --test test/*.test.mjs",
-    "test:browser": "node test/number-line.browser.mjs && node test/number-line-embed.browser.mjs"
+    "test:browser": "node test/number-line.browser.mjs && node test/number-line-embed.browser.mjs && node test/image-dropzone.browser.mjs"
   },
   "devDependencies": {
+    "@haxtheweb/image-dropzone": "26.12.0",
     "@haxtheweb/reading-analysis": "26.12.0",
     "@haxtheweb/simple-icon": "26.12.0",
     "@haxtheweb/user-action": "26.12.0",
@@ -17,5 +18,5 @@
     "jsxgraph": "1.14.0"
   },
   "name": "@learning-waypoints/components",
-  "version": "0.3.0"
+  "version": "0.4.0"
 }

@@ -1,0 +1,11 @@
+{
+  "title": "A lever",
+  "question": "Label the effort, pivot and load on this lever.",
+  "alt": "A straight horizontal bar supported by a triangle near the middle. A downward arrow is on the left and a block on the right.",
+  "labels": [
+    {"label":"Effort","zone":"Left arrow","x":3,"y":5,"width":31,"height":37},
+    {"label":"Pivot","zone":"Triangle support","x":33,"y":56,"width":34,"height":39},
+    {"label":"Load","zone":"Right block","x":66,"y":5,"width":31,"height":37},
+    {"label":"Wheel"}
+  ]
+}

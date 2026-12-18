@@ -2,6 +2,12 @@
 
 Host-independent educational components for Learning Waypoints. App Builder and Tutorials own their own adapters, configuration, learning content, and distribution. Components do not depend on either host.
 
+## Version 0.4.0: HAX image labelling pilot
+
+- `dist/image-dropzone.html`: optional sandboxed HAX Image Dropzone 26.12.0 (Apache-2.0). Build as above and replace `__WP_IMAGE_DROPZONE_CONFIG__` with escaped JSON. Use `title`, `question`, `alt`, `src` (local `data:image/...` only) and `labels`: `{label, zone, x, y, width, height}` (percent coordinates); omit zone and coordinates for a distractor. Sends `attempts`, `correct`, `result`; accepts `retry: true`. The sandbox blocks network and storage; only primitive results cross the bridge, not xAPI records or student selections.
+- `examples/lever-labelling.json` and `.svg` form an original engineering schematic example. Encode the SVG as a data image for the `src` property. The pilot checks HAX's keyboard and touch placement, retry/feedback and isolation; it is not yet a general authoring UI or integrated host activity. English only; local fonts/icons are bundled. The generated asset is about 1.2 MB and should remain optional.
+- Reviewed HAX Identify Hotspots at 26.12.0 as a later complement, not a duplicate of image labelling: learners identify regions instead of assigning labels. Both have upstream keyboard flows; image labelling was chosen first for reusable diagrams. No classroom or comprehensive accessibility testing yet.
+
 ## Version 0.3.0
 
 - `dist/number-line.html`: optional self-contained sandboxed Embed distribution. Build with `npm ci && npm run build`; replace the `__WP_NUMBER_LINE_CONFIG__` marker with escaped JSON (`min`, `max`, `step`, `value`, `label`, `points`). Sends a numeric `value` on user movement; accepts `set_value` (number), clamps/snaps and reports the resulting value. Only accepts messages from its actual parent window. No network connections, storage or external assets. Use `sandbox="allow-scripts"`.
