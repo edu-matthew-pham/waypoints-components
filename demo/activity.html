@@ -16,6 +16,15 @@ try{
     const bytes=new Uint8Array(await get('../examples/lever-labelling.svg','arrayBuffer'));
     config.src='data:image/svg+xml;base64,'+btoa(String.fromCharCode(...bytes));
     document.querySelector('#intro').textContent='Identify effort, pivot and load on the original schematic.';
+  }else if(type==='comparison'){
+    title='Before and after a storm';file='compare-image';marker='__WP_COMPARE_CONFIG__';
+    config=await get('../examples/storm-comparison.json','json');
+    for(const part of ['before','after']){
+      const bytes=new Uint8Array(await get('../examples/storm-'+part+'.svg','arrayBuffer'));
+      config[part].src='data:image/svg+xml;base64,'+btoa(String.fromCharCode(...bytes));
+    }
+    document.querySelector('#intro').textContent='Move the slider to compare two diagrams of the same fictional place.';
+    frame.style.height='540px';retry.textContent='Reset comparison';
   }else throw Error('Choose an activity from the catalogue.');
   document.title=title;document.querySelector('h1').textContent=title;
   const html=await get('../dist/'+file+'.html','text');
@@ -23,8 +32,9 @@ try{
   window.addEventListener('message',e=>{
     if(e.source!==frame.contentWindow||e.origin!=='null'||!e.data||typeof e.data!=='object')return;
     if(e.data.name==='correct'&&typeof e.data.value==='boolean')status.textContent=e.data.value?'Correct':'Try again';
+    if(type==='comparison'&&e.data.name==='position'&&typeof e.data.value==='number')status.textContent=e.data.value+'% after the storm';
   });
-  retry.addEventListener('click',()=>{frame.contentWindow.postMessage({name:'retry',value:true},'*');status.textContent='';});
+  retry.addEventListener('click',()=>{frame.contentWindow.postMessage(type==='comparison'?{name:'set_position',value:50}:{name:'retry',value:true},'*');if(type!=='comparison')status.textContent='';});
   frame.addEventListener('load',()=>retry.disabled=false,{once:true});
   frame.srcdoc=html.replace(marker,()=>JSON.stringify(config).replace(/</g,'\\u003c'));
 }catch(e){frame.hidden=true;status.textContent=e.message+' Build the repository first.';}

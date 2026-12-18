@@ -14,9 +14,11 @@ try{
   const catalogue=await r.json();list.replaceChildren();
   for(const item of catalogue.components){
     const article=document.createElement('article'),heading=document.createElement('h2'),desc=document.createElement('p'),kind=document.createElement('p'),links=document.createElement('div');
-    heading.textContent=item.title;desc.textContent=item.description;kind.className='kind';kind.textContent=item.implementation;
+    heading.textContent=item.title;desc.textContent=item.description;kind.className='kind';kind.textContent=item.implementation+(item.stage==='prototype'?' · Prototype':'');
     links.className='links';
-    links.append(link('Try demo','../'+item.demo),link('App Builder','https://tools.learningwaypoints.com/app-builder/?template='+encodeURIComponent(item.appBuilderTemplate)),link('Tutorials','https://tutorials.learningwaypoints.com/'+item.tutorialsLesson+'/'));
+    links.append(link('Try demo','../'+item.demo));
+    if(item.appBuilderTemplate)links.append(link('App Builder','https://tools.learningwaypoints.com/app-builder/?template='+encodeURIComponent(item.appBuilderTemplate)));
+    if(item.tutorialsLesson)links.append(link('Tutorials','https://tutorials.learningwaypoints.com/'+item.tutorialsLesson+'/'));
     article.append(heading,kind,desc,links);list.append(article);
   }
 }catch(e){list.textContent=e.message+' Serve the repository over HTTP after npm run build.';}

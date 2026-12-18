@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+ <rect width="640" height="360" fill="#e6f1fa"/>
+ <path d="M0 170Q65 90 125 125L196 161 211 196 230 179 350 240 640 270V360H0Z" fill="#b8a17f" stroke="#745f43" stroke-width="3"/>
+ <path d="M0 170Q65 90 125 125L196 161 211 196 230 179 350 240 640 270" fill="none" stroke="#835e38" stroke-width="9"/>
+ <path d="M0 207Q70 150 125 166L350 259 640 293" fill="none" stroke="#a48b64" stroke-width="2" stroke-dasharray="7 7"/>
+ <path d="M125 126Q190 165 211 196Q260 208 300 222L467 261" fill="none" stroke="#599ec2" stroke-width="10" stroke-linecap="round"/>
+ <path d="M432 265Q520 232 640 253V360H432Z" fill="#7cc1df" stroke="#377ca0" stroke-width="3"/>
+ <path d="M432 265Q483 265 514 303Q473 327 432 310Z" fill="#b68f56" stroke="#855f31" stroke-width="2"/>
+ <g font-family="system-ui,sans-serif" fill="#1d3547" font-size="21" font-weight="600"><text x="24" y="36">After the storm</text><text x="24" y="95">Bare slope</text><text x="470" y="222">Lake</text></g>
+</svg>

@@ -10,8 +10,8 @@ test('catalogue has unique component IDs, existing demos and all manifest assets
   for(const c of components){
     assert.match(c.id,/^[a-z0-9-]+$/);
     assert.ok(existsSync(new URL(c.demo.split('?')[0],root)));
-    assert.match(c.appBuilderTemplate,/^[a-z0-9-]+$/);
-    assert.match(c.tutorialsLesson,/^[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+$/);
+    if(c.stage==='prototype'){assert.equal(c.appBuilderTemplate,null);assert.equal(c.tutorialsLesson,null);}
+    else {assert.match(c.appBuilderTemplate,/^[a-z0-9-]+$/);assert.match(c.tutorialsLesson,/^[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+$/);}
     for(const a of c.assets){assert.ok(Object.hasOwn(manifest.assets,a));assets.add(a);}
   }
   assert.deepEqual([...assets].sort(),Object.keys(manifest.assets).sort());

@@ -40,6 +40,6 @@ try{
       }
       await p.goto(origin+'/demo/index.html');
     }
-    assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await p.close();console.log('catalogue: six demos exercised at '+width+'px, no external requests');
+    assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await p.close();console.log('catalogue: all demos exercised at '+width+'px, no external requests');
   }
 }finally{await browser?.close();server.close();}

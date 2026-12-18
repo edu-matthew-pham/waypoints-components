@@ -7,7 +7,9 @@
       "description": "Change the slope of a straight line with a fixed intercept.",
       "implementation": "JSXGraph supplied by host",
       "demo": "demo/linear-graph.html",
-      "assets": ["src/linear-graph.js"],
+      "assets": [
+        "src/linear-graph.js"
+      ],
       "appBuilderTemplate": "linear-explorer",
       "tutorialsLesson": "maths/algebra-8/gradient"
     },
@@ -17,7 +19,10 @@
       "description": "Move a snapped point relative to fixed labelled values.",
       "implementation": "Native web component",
       "demo": "demo/number-line.html",
-      "assets": ["src/number-line.js", "dist/number-line.html"],
+      "assets": [
+        "src/number-line.js",
+        "dist/number-line.html"
+      ],
       "appBuilderTemplate": "number-line",
       "tutorialsLesson": "maths/number-7/comparing-integers"
     },
@@ -27,7 +32,10 @@
       "description": "Choose a fair event, run trials and compare observed and theoretical probabilities.",
       "implementation": "Native web component",
       "demo": "demo/probability-trials.html",
-      "assets": ["src/probability-trials.js", "dist/probability-trials.html"],
+      "assets": [
+        "src/probability-trials.js",
+        "dist/probability-trials.html"
+      ],
       "appBuilderTemplate": "probability-trials",
       "tutorialsLesson": "maths/probability-7/many-trials"
     },
@@ -37,7 +45,11 @@
       "description": "Edit cells and formulas, see errors and recalculate named values.",
       "implementation": "Native web component and formula model",
       "demo": "demo/sheet-grid.html",
-      "assets": ["src/sheet-grid.js", "src/sheet-model.js", "dist/sheet-grid.html"],
+      "assets": [
+        "src/sheet-grid.js",
+        "src/sheet-model.js",
+        "dist/sheet-grid.html"
+      ],
       "appBuilderTemplate": "materials-estimator",
       "tutorialsLesson": "ict/data/a-formula-keeps-up"
     },
@@ -47,7 +59,9 @@
       "description": "Choose the sentence that best supports a judgement.",
       "implementation": "HAX Reading Analysis",
       "demo": "demo/activity.html?type=reading",
-      "assets": ["dist/reading-analysis.html"],
+      "assets": [
+        "dist/reading-analysis.html"
+      ],
       "appBuilderTemplate": "reading-analysis",
       "tutorialsLesson": "english/persuade/judging-and-backing-up"
     },
@@ -57,9 +71,24 @@
       "description": "Assign labels to regions of a diagram and check the result.",
       "implementation": "HAX Image Dropzone",
       "demo": "demo/activity.html?type=labelling",
-      "assets": ["dist/image-dropzone.html"],
+      "assets": [
+        "dist/image-dropzone.html"
+      ],
       "appBuilderTemplate": "lever-labelling",
       "tutorialsLesson": "engineering/mechanisms/levers"
+    },
+    {
+      "id": "compare-image",
+      "title": "Image comparison",
+      "description": "Reveal changes between two aligned images with a slider.",
+      "implementation": "HAX a11y-compare-image",
+      "stage": "prototype",
+      "demo": "demo/activity.html?type=comparison",
+      "assets": [
+        "dist/compare-image.html"
+      ],
+      "appBuilderTemplate": null,
+      "tutorialsLesson": null
     }
   ]
 }

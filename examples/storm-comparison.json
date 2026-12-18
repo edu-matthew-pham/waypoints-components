@@ -1,0 +1,7 @@
+{
+  "title": "Kerrin catchment",
+  "description": "Compare the same made-up slope and lake before and after a storm. The diagrams show change, not actual amounts.",
+  "before": {"src": "", "alt": "The bare slope is smooth and the lake entrance has no sediment fan."},
+  "after": {"src": "", "alt": "A small gully cuts into the slope, and a brown sediment fan has formed at the lake entrance."},
+  "position": 50
+}
