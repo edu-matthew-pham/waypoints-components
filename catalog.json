@@ -82,13 +82,12 @@
       "title": "Image comparison",
       "description": "Reveal changes between two aligned images with a slider.",
       "implementation": "HAX a11y-compare-image",
-      "stage": "prototype",
       "demo": "demo/activity.html?type=comparison",
       "assets": [
         "dist/compare-image.html"
       ],
-      "appBuilderTemplate": null,
-      "tutorialsLesson": null
+      "appBuilderTemplate": "image-comparison",
+      "tutorialsLesson": "geography/water-7/water-changes-land"
     }
   ]
 }
