@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.8.0",
   "assets": {
     "src/linear-graph.js": "cf35d70a36ce462cb905757889ecd62a5e41c03ef96073a869c2f4eabe0025f7",
     "dist/reading-analysis.html": "0fdbfdb1f7dd5ef18981f04965afaaa18ec5f649c6737dd0bc89bf26442b8d97",
@@ -11,6 +11,8 @@
     "src/sheet-grid.js": "4db0b195f53ca234bca704af2163a485e03ccc26b9685abcedd42490776910e4",
     "src/sheet-model.js": "14984b3b06e6072021eb2cdcb55ccc0b9eff43528b4af60baa1a3689dd21e0a7",
     "dist/sheet-grid.html": "bfb02f7830212e1f0ed17a161673e46e27a9083519762b047ef5684d65065e3f",
-    "dist/compare-image.html": "b7d9351a103c1e9692876867460cf9747f1a248292297f2a268e52969bb5c159"
+    "dist/compare-image.html": "b7d9351a103c1e9692876867460cf9747f1a248292297f2a268e52969bb5c159",
+    "src/timeline.js": "aad2093bd1472b4c8eedfd51b5991d25cfc366ced58d590dbb3a4ebde9bbd86b",
+    "dist/timeline.html": "25e93858ba4e1bcb62f37cd2d71f46d7924f7d790f743e1306de4f5a7481faa9"
   }
 }

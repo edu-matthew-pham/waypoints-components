@@ -4,7 +4,7 @@ Host-independent educational components for Learning Waypoints. App Builder and 
 
 ## Explore the components
 
-After cloning the repository, run `npm ci`, `npm run build`, then serve the repository over HTTP (for example `python -m http.server 8000`). Open `http://localhost:8000/demo/` for all seven independent demos (including prototypes). The lightweight `catalog.json` maps component IDs to demos, versioned assets and, once integrated, the corresponding App Builder templates and Tutorials lessons, without requiring either host at runtime. Tutorials integration links may not be live until the next whole-site publish.
+After cloning the repository, run `npm ci`, `npm run build`, then serve the repository over HTTP (for example `python -m http.server 8000`). Open `http://localhost:8000/demo/` for all eight independent demos (including prototypes). The lightweight `catalog.json` maps component IDs to demos, versioned assets and, once integrated, the corresponding App Builder templates and Tutorials lessons, without requiring either host at runtime. Tutorials integration links may not be live until the next whole-site publish.
 
 ## Version 0.5.0: native probability trials prototype
 
@@ -59,3 +59,11 @@ The optional standalone `dist/probability-trials.html` distribution (0.5.1) uses
 ### Image comparison (0.7.0)
 
 `dist/compare-image.html` wraps HAX's Apache-2.0 `a11y-compare-image` at 26.12.0 without its authoring platform. Replace `__WP_COMPARE_CONFIG__` with escaped JSON: `{title,description,before:{src,alt},after:{src,alt},position:50,mode:"wipe"}`. Use aligned local data images with matching dimensions and meaningful alternative text. Set mode to "fade" for an opacity comparison. The only bridge output is numeric `position` (0 = before, 100 = after); the only input is `set_position` (finite number, clamped). No learner data or image bytes are sent to the host. The bundle uses system fonts, includes the upstream licence, and runs without network and storage in an iframe sandboxed with `allow-scripts`. The original fictional storm diagrams illustrate erosion and deposition, not measurements. Both host pilots use the pinned bundle: App Builder Image Comparison (3c998e9) and the optional wider Geography storm comparison (waypoints-tutorials 8cca949). Both passed browser integration tests; Tutorials requires a whole-site publish. Classroom and comprehensive accessibility tests remain outstanding.
+
+### Chronological explorer (0.8.0 prototype)
+
+`src/timeline.js` exports `createTimeline(config)` and `registerTimeline()`. Configure `wp-timeline` with `{events:[{date,heading,detail},...],index:0}` (2–12 events, already in chronological order). The date is a text label, not a numeric axis: use the existing number-line board for proportional intervals and BCE/CE arithmetic. Call `select(index)` with a valid zero-based integer; `timeline-change` reports a defensive copy of state. The demo uses explicitly fictional town records. Keyboard-accessible event buttons and previous/next controls expose the same selection.
+
+The optional `dist/timeline.html` distribution accepts escaped JSON at `__WP_TIMELINE_CONFIG__`; reports numeric `event_index` and `event_count` initially and after selection; accepts `set_index` (valid zero-based integer). No external dependencies, network or storage. Prototype only; not yet integrated into either host.
+
+Evaluated HAX `@haxtheweb/lrndesign-timeline` 26.12.0 (Apache-2.0). It presents an ordered narrative and adapts its scrolling layout to screen size, but its selection is based on scroll/focus internals and does not provide a documented selected-event action/event contract. It remains a candidate for display-oriented lesson timelines. A small native component is a better fit for programmable selection in both hosts without coupling to upstream shadow DOM.

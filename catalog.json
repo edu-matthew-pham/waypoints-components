@@ -88,6 +88,20 @@
       ],
       "appBuilderTemplate": "image-comparison",
       "tutorialsLesson": "geography/water-7/water-changes-land"
+    },
+    {
+      "id": "timeline",
+      "title": "Chronological explorer",
+      "description": "Explore ordered dated events without implying proportional time gaps.",
+      "implementation": "Native web component",
+      "stage": "prototype",
+      "demo": "demo/timeline.html",
+      "assets": [
+        "src/timeline.js",
+        "dist/timeline.html"
+      ],
+      "appBuilderTemplate": null,
+      "tutorialsLesson": null
     }
   ]
 }
