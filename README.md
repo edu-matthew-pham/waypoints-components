@@ -118,3 +118,9 @@ Use the design direction above to prioritise distinctive capabilities for learne
 - [html-midi-player](https://github.com/cifkao/html-midi-player): MIDI file playback and visualisation (not live Jam Pad performance); assess soundfont and runtime dependencies, offline footprint and browser audio permissions.
 
 A small real use case, documented properties/events, accessibility, local operation, licence/provenance and independent host tests are adoption gates. Avoid importing a general-purpose suite just for its name or replacing a simpler existing capability.
+
+### Model-viewer compatibility probe (19 Dec 2026)
+
+The isolated [experiment](experiments/model-viewer/README.md) tests pinned model-viewer 4.3.1 and Three.js 0.183.0 with an original, local, uncompressed GLB and a small named camera/part contract in an opaque iframe. The approximately 1.07 MB self-contained probe passes its desktop/narrow headless Chromium controls, hotspot, parent-message, isolation and simulated missing-WebGL tests without external requests under the experimental policy.
+
+The unmodified upstream bundle eagerly initialises a Wasm mesh decoder even without compressed geometry. Strict Embed CSP causes an error; the narrow sandbox-only `wasm-unsafe-eval` allowance resolves it in the experiment. Keep it **experimental, not adopted**, until a component-specific policy or limited build is reviewed, alongside real device, format, accessibility and export checks. Neither host's policy or runtime has changed. Separate experiment lockfile; no main build dependency, generated asset or new catalogue entry.
