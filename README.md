@@ -2,6 +2,28 @@
 
 Host-independent educational components for Learning Waypoints. App Builder and Tutorials own their own adapters, configuration, learning content, and distribution. Components do not depend on either host.
 
+## Design direction (19 Dec 2026)
+
+The goal is portable building blocks for learning **and** for students creating their own applications, not a collection of complete educational apps. The wider ecosystem has three complementary layers:
+
+- APIs supply reusable services/data; libraries supply reusable algorithms or logic; web components supply reusable interfaces and interactions. Platforms (Tutorials, App Builder or another website) compose these building blocks.
+- Source candidates from three areas: existing Waypoints boards and tools with demonstrated reuse; educational community projects such as HAXTheWeb; and general-purpose community components/libraries for original student apps (media, data, visualisation, 3D, creative and practical tools). H5P, MathLive, PhET and JSXGraph are useful comparisons or possible dependencies, not blanket adoption decisions.
+- HAX is an education-oriented content authoring ecosystem; its independent components are useful for teacher-authored content and student learning activities. Developers can adapt individual components without adopting the authoring platform. HAX is not the limit of what students should be able to create. Check the actual component API, upstream licence, maintenance, portability, footprint and accessibility. Reuse as-is when suitable; wrap only what is needed, and build a small native alternative when upstream behaviour is a poor fit.
+
+### Component design defaults
+
+- One clear responsibility; host-neutral naming and state. Keep curriculum examples, scoring policy, sequencing, persistence and app-specific decisions in host configuration or adapters where practical.
+- Make the common path plug-and-play: sensible defaults, documented properties (including structured data when needed), public actions/methods and named events. Supply a standalone example. No reliance on private DOM, undocumented upstream internals or a particular host.
+- Prefer configuration first (change content/range/appearance), then composition (connect events and actions to other widgets, application logic or extensions). Use documented styling hooks where useful. Fundamental changes to the component's semantics or internal behaviour may require source changes; extend or fork upstream only when warranted. Avoid speculative option overload.
+- Native custom elements and small pure models are the default for simple interactions; Lit is appropriate when reactive state meaningfully simplifies a component. A library can sit beneath the component. Neither choice should require the consuming website to adopt that framework.
+- Keep the direct web-component API independent of the host; an optional self-contained iframe distribution can provide a narrower, versioned primitive message contract for sandboxed App Builder extensions or Tutorials boards. These are related integration paths, not the same thing. Preserve source ownership, pin versions and verify assets; review upstream notices and licence compatibility.
+- Load optional dependencies only when needed; prefer local/offline operation, independent instances, clean teardown, predictable sizing, keyboard/touch support, accessible labels/focus and privacy-preserving defaults. Test the standalone demo and representative host use, including export where relevant. Record limitations; passing automated tests is not a classroom trial or a full accessibility audit.
+- Adopt or extract components to solve concrete needs, not to maximise the catalogue. Keep rich host-specific boards intact until a compatible replacement is justified.
+
+The next broader review should consider general-purpose components for student-created apps, not just educational activities. Investigate candidates before committing to new dependencies, and use representative templates/lessons to demonstrate genuinely reusable behaviour.
+
+A future Tutorials Web Components course is proposed in the [Code roadmap](https://github.com/edu-matthew-pham/waypoints-tutorials/blob/main/roadmap/code.md): use, configure, connect, author and then consider Lit. No course implementation is implied.
+
 ## Explore the components
 
 After cloning the repository, run `npm ci`, `npm run build`, then serve the repository over HTTP (for example `python -m http.server 8000`). Open `http://localhost:8000/demo/` for all ten independent demos (including prototypes). The lightweight `catalog.json` maps component IDs to demos, versioned assets and, once integrated, the corresponding App Builder templates and Tutorials lessons, without requiring either host at runtime. Tutorials integration links may not be live until the next whole-site publish.
