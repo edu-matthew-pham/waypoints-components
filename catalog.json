@@ -107,27 +107,25 @@
       "title": "Image hotspots",
       "description": "Locate target regions on an image using clicks, taps or keyboard probes.",
       "implementation": "HAX Identify Hotspots",
-      "stage": "prototype",
       "demo": "demo/activity.html?type=hotspots",
       "assets": [
         "dist/identify-hotspots.html"
       ],
-      "appBuilderTemplate": null,
-      "tutorialsLesson": null
+      "appBuilderTemplate": "image-hotspots",
+      "tutorialsLesson": "engineering/circuits/loop"
     },
     {
       "id": "text-identification",
       "title": "Text identification",
       "description": "Select authored words, code tokens or worked-solution lines.",
       "implementation": "Native web component",
-      "stage": "prototype",
       "demo": "demo/text-identification.html",
       "assets": [
         "src/text-identification.js",
         "dist/text-identification.html"
       ],
-      "appBuilderTemplate": null,
-      "tutorialsLesson": null
+      "appBuilderTemplate": "text-identification",
+      "tutorialsLesson": "maths/algebra-8/expanding"
     }
   ]
 }

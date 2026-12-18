@@ -22,6 +22,12 @@ The goal is portable building blocks for learning **and** for students creating 
 
 The next broader review should consider general-purpose components for student-created apps, not just educational activities. Investigate candidates before committing to new dependencies, and use representative templates/lessons to demonstrate genuinely reusable behaviour.
 
+### Discoverability for people and AI (proposed)
+
+The current `catalog.json` describes demos, assets and host examples; it is not yet a complete programmable interface schema. Evolve it with versioned IDs, typed configuration (defaults/limits), public properties, actions and events with payload types, required optional assets, and compact examples. App Builder can use the same metadata for an insert/configure picker and for its Event Text prompt, checker and agent API. Tutorials can use the documented contracts through its board adapters. An agent should be able to select and compose a tested component without inventing HTML/JavaScript or undocumented messages, and a student should be able to do the equivalent visually.
+
+Prefer optional Embed for specialised self-contained UIs, and dedicated native extensions only when deeper host integration warrants it. Keep the library host-independent, with no requirement to rewrite the host's working Core. The picker and machine-readable contract are a proposal, not yet implemented; start with a few working components and validate both human and agent paths. See [App Builder roadmap](https://github.com/edu-matthew-pham/waypoints-tools/blob/main/app-builder/ROADMAP.md).
+
 A future Tutorials Web Components course is proposed in the [Code roadmap](https://github.com/edu-matthew-pham/waypoints-tutorials/blob/main/roadmap/code.md): use, configure, connect, author and then consider Lit. No course implementation is implied.
 
 ## Explore the components
@@ -90,13 +96,25 @@ The optional `dist/timeline.html` distribution accepts escaped JSON at `__WP_TIM
 
 Evaluated HAX `@haxtheweb/lrndesign-timeline` 26.12.0 (Apache-2.0). It presents an ordered narrative and adapts its scrolling layout to screen size, but its selection is based on scroll/focus internals and does not provide a documented selected-event action/event contract. It remains a candidate for display-oriented lesson timelines. A small native component is a better fit for programmable selection in both hosts without coupling to upstream shadow DOM.
 
-### Identification activities (0.9.0 prototypes)
+### Identification activities (0.9.1)
 
 Two complementary selectable-target activities use the same host-facing results: `attempts` (number), `correct` (boolean) and `result` ("Correct" or "Try again"), emitted only on a finished attempt. Both accept `retry: true` to clear the current selection without resetting the attempt count. No learner selections, coordinates, text or xAPI statements cross the bridge. Each is optional and self-contained; neither requires the HAX authoring platform.
 
 - **Image hotspots:** `dist/identify-hotspots.html` wraps Apache-2.0 `@haxtheweb/identify-hotspots` 26.12.0. Replace `__WP_IDENTIFY_HOTSPOTS_CONFIG__` with escaped JSON: `{title,question,alt,src,regions:[{label,correct,x,y,width,height}],maxMisses:3}`. The image must be a local data image, regions are ellipses inside percentage boxes, and 1–10 misses end an unsuccessful attempt. Use original/licensed images with equivalent descriptive text; the keyboard crosshair is supported, but a spatial activity may need an alternative nonvisual question. The example uses original switch-symbol drawings. Upstream automatically finishes once every target has been found, or the miss limit is reached; this is a locate-and-learn activity, not an exact-selection assessment. Keep the 1.2 MB bundle optional.
 - **Text identification:** `src/text-identification.js` exports `registerTextIdentification()` and `createTextIdentification(config)`. Configure `wp-text-identification` with `{question,parts:[{text,selectable:true,correct:true},...],style:"code",hint,explain}`. Only selectable parts are buttons; unmarked alternatives default to incorrect, and plain parts preserve whitespace. The learner toggles targets and checks exact matches. Author explicit segments rather than trying to parse all programming languages, maths syntax or natural languages automatically. `identification-check` reports state; `retry()` clears selection and preserves attempts. Use `dist/text-identification.html` with marker `__WP_TEXT_IDENTIFICATION_CONFIG__` for the sandboxed distribution. The two demos identify all occurrences of a Python variable and the first incorrect algebra line, respectively. No code execution or AI evaluation.
 
-The existing Tutorials `bug` check already supports one or several fault lines, multiple files and misconception-specific feedback. Keep this richer tool intact; the portable text identification prototype generalises its selection pattern to explicit words, tokens and lines without coupling to the lesson renderer. HAX Reading Analysis remains the more appropriate component for sentence/paragraph/figure evidence tasks. These are independent prototypes, not yet integrated into either host. No classroom or comprehensive accessibility audit has been done.
+The existing Tutorials `bug` check already supports one or several fault lines, multiple files and misconception-specific feedback. Keep this richer tool intact; the portable text identification prototype generalises its selection pattern to explicit words, tokens and lines without coupling to the lesson renderer. HAX Reading Analysis remains the more appropriate component for sentence/paragraph/figure evidence tasks. Both are now integrated: App Builder Image Hotspots and Text Identification templates (1478d57), and optional Tutorials activities in Engineering complete loop, Maths expanding brackets and Code Name a value (bd67cee). The Tutorials integration requires a whole-site quick publish; no existing checks were replaced. No classroom or comprehensive accessibility audit has been done.
 
 0.9.1: bundle the HAX hotspot question and reveal icons locally so its own Retry and Show what I missed paths remain offline; test the built-in and parent-triggered reset paths. No API change or other asset changes.
+
+
+## General-purpose community components: next candidates (19 Dec 2026)
+
+Use the design direction above to prioritise distinctive capabilities for learner-created apps, with an educational example where useful. These are investigations, not adopted dependencies.
+
+- [Google model-viewer](https://github.com/google/model-viewer) (Apache-2.0): interactive glTF/GLB models for product showcases, CAD/robotics galleries and visual explanations. First candidate: local uncompressed GLB, camera controls, named annotations/hotspots and programmatic camera actions; no AR, remote model URLs or external decoders initially. Check WebGL, fallback and the actual bundle footprint before integrating.
+- [Perspective](https://perspective-dev.github.io/): interactive data exploration and aggregation; compare value beyond the existing sheet and App Builder charts, particularly its worker/Wasm requirements and package footprint.
+- [Media Chrome](https://github.com/muxinc/media-chrome): composable media controls; compare current upstream guidance and native audio/video controls before adopting.
+- [html-midi-player](https://github.com/cifkao/html-midi-player): MIDI file playback and visualisation (not live Jam Pad performance); assess soundfont and runtime dependencies, offline footprint and browser audio permissions.
+
+A small real use case, documented properties/events, accessibility, local operation, licence/provenance and independent host tests are adoption gates. Avoid importing a general-purpose suite just for its name or replacing a simpler existing capability.
