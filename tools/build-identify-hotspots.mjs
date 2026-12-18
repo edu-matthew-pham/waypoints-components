@@ -6,8 +6,8 @@ const packageFile = (name, file) => new URL('node_modules/@haxtheweb/' + name + 
 const icons = {};
 for (const [set, names, pkg] of [
   ['hax', ['head-question'], 'hax-iconset'],
-  ['image', ['photo-size-select-large'], 'simple-icon'],
-  ['icons', ['info-outline', 'check', 'check-box', 'close', 'expand-less', 'expand-more', 'flag', 'error-outline'], 'simple-icon'],
+  ['image', ['photo-size-select-large', 'center-focus-strong'], 'simple-icon'],
+  ['icons', ['info-outline', 'check', 'check-box', 'close', 'expand-less', 'expand-more', 'flag', 'error-outline', 'visibility'], 'simple-icon'],
 ]) {
   icons[set] = Object.fromEntries(names.map(name => [name, 'data:image/svg+xml;base64,' +
     readFileSync(packageFile(pkg, 'lib/svgs/' + set + '/' + name + '.svg')).toString('base64')]));

@@ -18,7 +18,8 @@ try{
   const pick=async(x,y)=>{const box=await stage.boundingBox();const position={x:box.width*x/100,y:box.height*y/100};if(width===390)await stage.tap({position});else await stage.click({position});};
   await pick(74,26);await pick(50,50);
   await p.waitForFunction(()=>reports.some(r=>r.name==='correct'&&r.value===false));
-  await p.locator('iframe').evaluate(f=>f.contentWindow.postMessage({name:'retry',value:true},'*'));
+  if(width===1280){await frame.locator('simple-toolbar-button#reveal').locator('button').press('Enter');await frame.locator('simple-toolbar-button#reset').locator('button').press('Enter');}
+  else await p.locator('iframe').evaluate(f=>f.contentWindow.postMessage({name:'retry',value:true},'*'));
   await stage.locator('img').waitFor();
   // Reset keyboard crosshair starts in the centre. Move to A with shift-arrows.
   await stage.focus();
