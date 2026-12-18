@@ -4,7 +4,7 @@
   "scripts": {
     "build": "node tools/build-reading-widget.mjs && node tools/build-number-line.mjs && node tools/build-image-dropzone.mjs && node tools/build-probability-trials.mjs && node tools/build-sheet-grid.mjs",
     "test": "node --test test/*.test.mjs",
-    "test:browser": "node test/number-line.browser.mjs && node test/number-line-embed.browser.mjs && node test/image-dropzone.browser.mjs && node test/probability-trials.browser.mjs && node test/probability-trials-embed.browser.mjs && node test/sheet-grid.browser.mjs && node test/sheet-grid-embed.browser.mjs"
+    "test:browser": "node test/number-line.browser.mjs && node test/number-line-embed.browser.mjs && node test/image-dropzone.browser.mjs && node test/probability-trials.browser.mjs && node test/probability-trials-embed.browser.mjs && node test/sheet-grid.browser.mjs && node test/sheet-grid-embed.browser.mjs && node test/catalog.browser.mjs"
   },
   "devDependencies": {
     "@haxtheweb/image-dropzone": "26.12.0",

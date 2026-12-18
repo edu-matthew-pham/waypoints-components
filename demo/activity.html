@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Educational activity</title>
+<style>body{font:16px system-ui;margin:24px auto;padding:0 12px;max-width:760px}h1{font-size:24px}iframe{box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;width:100%;height:680px;background:white}button{font:inherit;padding:8px 14px}p[role=status]{min-height:24px}</style>
+</head><body><a href="index.html">All components</a><h1>Educational activity</h1><p id="intro"></p><iframe sandbox="allow-scripts" title="Learning activity"></iframe><p role="status"></p><button type="button" disabled>Retry</button>
+<script type="module">
+const type=new URLSearchParams(location.search).get('type'),frame=document.querySelector('iframe'),status=document.querySelector('[role=status]'),retry=document.querySelector('button');
+const get=async(path,method)=>{const r=await fetch(path);if(!r.ok)throw Error('Could not load '+path);return r[method]();};
+try{
+  let file,marker,config,title;
+  if(type==='reading'){
+    title='Find the evidence';file='reading-analysis';marker='__WP_READING_CONFIG__';
+    config={question:'Which sentence best supports the claim that the garden saves water?',sentences:['The garden has twelve planter boxes.','A drip system delivers water directly to the roots.','The path is made of gravel.'],answer:1};
+    document.querySelector('#intro').textContent='This is a fictional example. Select the sentence that provides the strongest evidence.';
+  }else if(type==='labelling'){
+    title='Label the lever';file='image-dropzone';marker='__WP_IMAGE_DROPZONE_CONFIG__';
+    config=await get('../examples/lever-labelling.json','json');
+    const bytes=new Uint8Array(await get('../examples/lever-labelling.svg','arrayBuffer'));
+    config.src='data:image/svg+xml;base64,'+btoa(String.fromCharCode(...bytes));
+    document.querySelector('#intro').textContent='Identify effort, pivot and load on the original schematic.';
+  }else throw Error('Choose an activity from the catalogue.');
+  document.title=title;document.querySelector('h1').textContent=title;
+  const html=await get('../dist/'+file+'.html','text');
+  if(!html.includes(marker))throw Error('Missing activity configuration.');
+  window.addEventListener('message',e=>{
+    if(e.source!==frame.contentWindow||e.origin!=='null'||!e.data||typeof e.data!=='object')return;
+    if(e.data.name==='correct'&&typeof e.data.value==='boolean')status.textContent=e.data.value?'Correct':'Try again';
+  });
+  retry.addEventListener('click',()=>{frame.contentWindow.postMessage({name:'retry',value:true},'*');status.textContent='';});
+  frame.addEventListener('load',()=>retry.disabled=false,{once:true});
+  frame.srcdoc=html.replace(marker,()=>JSON.stringify(config).replace(/</g,'\\u003c'));
+}catch(e){frame.hidden=true;status.textContent=e.message+' Build the repository first.';}
+</script></body></html>

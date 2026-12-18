@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "components": [
+    {
+      "id": "linear-graph",
+      "title": "Linear graph",
+      "description": "Change the slope of a straight line with a fixed intercept.",
+      "implementation": "JSXGraph supplied by host",
+      "demo": "demo/linear-graph.html",
+      "assets": ["src/linear-graph.js"],
+      "appBuilderTemplate": "linear-explorer",
+      "tutorialsLesson": "maths/algebra-8/gradient"
+    },
+    {
+      "id": "number-line",
+      "title": "Number line",
+      "description": "Move a snapped point relative to fixed labelled values.",
+      "implementation": "Native web component",
+      "demo": "demo/number-line.html",
+      "assets": ["src/number-line.js", "dist/number-line.html"],
+      "appBuilderTemplate": "number-line",
+      "tutorialsLesson": "maths/number-7/comparing-integers"
+    },
+    {
+      "id": "probability-trials",
+      "title": "Probability trials",
+      "description": "Choose a fair event, run trials and compare observed and theoretical probabilities.",
+      "implementation": "Native web component",
+      "demo": "demo/probability-trials.html",
+      "assets": ["src/probability-trials.js", "dist/probability-trials.html"],
+      "appBuilderTemplate": "probability-trials",
+      "tutorialsLesson": "maths/probability-7/many-trials"
+    },
+    {
+      "id": "sheet-grid",
+      "title": "Spreadsheet grid",
+      "description": "Edit cells and formulas, see errors and recalculate named values.",
+      "implementation": "Native web component and formula model",
+      "demo": "demo/sheet-grid.html",
+      "assets": ["src/sheet-grid.js", "src/sheet-model.js", "dist/sheet-grid.html"],
+      "appBuilderTemplate": "materials-estimator",
+      "tutorialsLesson": "ict/data/a-formula-keeps-up"
+    },
+    {
+      "id": "reading-analysis",
+      "title": "Reading evidence",
+      "description": "Choose the sentence that best supports a judgement.",
+      "implementation": "HAX Reading Analysis",
+      "demo": "demo/activity.html?type=reading",
+      "assets": ["dist/reading-analysis.html"],
+      "appBuilderTemplate": "reading-analysis",
+      "tutorialsLesson": "english/persuade/judging-and-backing-up"
+    },
+    {
+      "id": "image-dropzone",
+      "title": "Image labelling",
+      "description": "Assign labels to regions of a diagram and check the result.",
+      "implementation": "HAX Image Dropzone",
+      "demo": "demo/activity.html?type=labelling",
+      "assets": ["dist/image-dropzone.html"],
+      "appBuilderTemplate": "lever-labelling",
+      "tutorialsLesson": "engineering/mechanisms/levers"
+    }
+  ]
+}

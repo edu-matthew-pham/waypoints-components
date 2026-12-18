@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Waypoints Components</title>
+<style>
+:root{font:16px system-ui;color:#1e293b;background:#f7f9fc}body{margin:0}main{max-width:900px;margin:auto;padding:32px 18px}h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 8px}p{line-height:1.5}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:24px 0}article{background:white;border:1px solid #d9e2ed;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}h2{font-size:1.15rem;margin:0}article p{margin:0}article .kind{font-size:13px;color:#475569}a{color:#174da3;font-weight:600}a:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.links{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;padding-top:8px}footer{font-size:14px;color:#475569}code{font-size:13px;overflow-wrap:anywhere}
+</style></head>
+<body><main><h1>Waypoints Components</h1><p>Reusable educational interactions. Try a standalone example, or see where each component is used in App Builder and Tutorials.</p>
+<div id="list" aria-label="Components" aria-live="polite"><p>Loading catalogue…</p></div>
+<footer>Examples run locally after the repository is built. Host links are integrations in source; Tutorials pages may require a separate publish. See <a href="../README.md">README</a> for configuration, licensing and distribution.</footer></main>
+<script type="module">
+const list=document.querySelector('#list');
+function link(text,href){const a=document.createElement('a');a.textContent=text;a.href=href;return a;}
+try{
+  const r=await fetch('../catalog.json');if(!r.ok)throw Error('Unable to load catalogue.');
+  const catalogue=await r.json();list.replaceChildren();
+  for(const item of catalogue.components){
+    const article=document.createElement('article'),heading=document.createElement('h2'),desc=document.createElement('p'),kind=document.createElement('p'),links=document.createElement('div');
+    heading.textContent=item.title;desc.textContent=item.description;kind.className='kind';kind.textContent=item.implementation;
+    links.className='links';
+    links.append(link('Try demo','../'+item.demo),link('App Builder','https://tools.learningwaypoints.com/app-builder/?template='+encodeURIComponent(item.appBuilderTemplate)),link('Tutorials','https://tutorials.learningwaypoints.com/'+item.tutorialsLesson+'/'));
+    article.append(heading,kind,desc,links);list.append(article);
+  }
+}catch(e){list.textContent=e.message+' Serve the repository over HTTP after npm run build.';}
+</script></body></html>
