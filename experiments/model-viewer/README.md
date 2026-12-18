@@ -27,6 +27,16 @@ The geometry, annotation, view presets and descriptive labels are fixed for this
 - Generated self-contained HTML about 1.07 MB, including a 1,808-byte original model. Keep this optional. No package added to the main component build.
 - Headless Chromium using software WebGL: model load, keyboard camera buttons, parent-driven camera changes, clickable 3D hotspot and alternate keyboard part button, spoofed child message rejection, and opaque-frame storage denial passed at 1280 and 390 pixels. No external HTTP requests or browser errors on the experimental policy. Simulated unavailable WebGL returned an explicit text fallback with accessible part selection.
 - **Adoption blocker:** even an uncompressed GLB triggers eager WebAssembly initialisation by the bundled meshopt decoder. The existing strict Embed CSP produces a browser error. The experiment passes using the narrow `'wasm-unsafe-eval'` token only in this sandbox's CSP, alongside local data/blob model access; it does not allow general JavaScript `'unsafe-eval'`, network HTTP requests, or same-origin access. This is not a change to either host's policy. The strict-policy comparison is part of the probe.
-- Before integration, decide whether to use a reviewed component-specific Wasm policy or a reproducible limited build without unused decoders. Check physical school devices, Safari/Firefox, touch and keyboard camera interaction, larger/malformed/untrusted GLBs, accessibility and licence/notice obligations. App Builder export and Tutorials integration are **not tested**. No public release/publishing is implied.
+- Before integration, decide whether to use a reviewed component-specific Wasm policy or a reproducible limited build without unused decoders. Check physical school devices, Safari/Firefox, touch and keyboard camera interaction, larger/malformed/untrusted GLBs, accessibility and licence/notice obligations. Tutorials integration, real devices and arbitrary model uploads are **not tested**. No public release/publishing is implied.
 
 The next candidate review can continue independently; do not make AR, remote models or the entire Three.js stack part of the standard editor.
+
+## App Builder cross-host probe
+
+After building the local HTML with `probe.mjs`, run from the components repository:
+
+```sh
+APP_BUILDER_DIR=/path/to/waypoints-tools/app-builder node experiments/model-viewer/app-builder-probe.mjs
+```
+
+Use a built App Builder checkout and set `CHROMIUM_PATH` if needed. This constructs a test-only project using the ordinary Embed object's named messages and the existing event sheet. Both actual Run and standalone HTML export passed offline with no external requests/errors in headless Chromium (waypoints-tools ccfb443). The iframe remained exactly `sandbox="allow-scripts"`; camera/part actions and values worked through the existing bridge. The viewer HTML owns its narrow Wasm policy. Current App Builder does not apply a uniform restrictive CSP to arbitrary user-uploaded HTML, so the probe does not claim it has a global Wasm permission system. Curated components must keep their explicit policies; a future capability manifest could declare requirements and enforce review, but no global toggle is needed for this prototype. This tests compatibility, not approval for an untrusted arbitrary model importer or a production release.
