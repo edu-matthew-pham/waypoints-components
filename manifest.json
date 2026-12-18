@@ -1,11 +1,12 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "assets": {
     "src/linear-graph.js": "cf35d70a36ce462cb905757889ecd62a5e41c03ef96073a869c2f4eabe0025f7",
     "dist/reading-analysis.html": "0fdbfdb1f7dd5ef18981f04965afaaa18ec5f649c6737dd0bc89bf26442b8d97",
     "src/number-line.js": "6d49ce5922887159b464d8eb5c67c18383301196827256663b708e749b12989f",
     "dist/number-line.html": "2175b8316f21773869786d8115daddef7071a14ce34f2b23504296dbaed83518",
     "dist/image-dropzone.html": "c681daab7c5b9cc27c4ca3ab0b68b41ad193e703f0ff2fe961152e71a1f7b9cb",
-    "src/probability-trials.js": "4b871c900e624d9bd1927ca57987076efc6763445a1e49b5303a8c02f5550258"
+    "src/probability-trials.js": "4b871c900e624d9bd1927ca57987076efc6763445a1e49b5303a8c02f5550258",
+    "dist/probability-trials.html": "c50dbeea6e4adc6be9061f67dbdd8bf09ac5d90887a5f40b305b89d75f0ab9bc"
   }
 }

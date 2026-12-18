@@ -43,3 +43,5 @@ Initial source and known working artifact originate from `waypoints-tools` commi
 `src/compat/embed-bridge.js` is a frozen copy of the original bridge module, retained as a private build input to reproduce the exact tested reading HTML byte for byte. Only its primitive validator is imported by the component; the unused App Builder-specific helpers are tree-shaken. It is not a public component API.
 
 Browser test (with Playwright Chromium installed or `CHROMIUM_PATH` set): `npm run test:browser`. The graph and reading assets remain unchanged. Each host pins the chosen source commit and SHA-256.
+
+The optional standalone `dist/probability-trials.html` distribution (0.5.1) uses the same native component and sandboxed Embed adapter. Replace `__WP_PROBABILITY_CONFIG__` with a JSON configuration (escape HTML-sensitive characters). It reports primitive `trials`, `successes`, `probability`, and `frequency` (−1 before any trials), and receives `run` (1–1000) and `reset` (true). No network or storage required.
