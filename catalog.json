@@ -101,6 +101,33 @@
       ],
       "appBuilderTemplate": "chronological-explorer",
       "tutorialsLesson": "history/time-7/dates-and-timelines"
+    },
+    {
+      "id": "identify-hotspots",
+      "title": "Image hotspots",
+      "description": "Locate target regions on an image using clicks, taps or keyboard probes.",
+      "implementation": "HAX Identify Hotspots",
+      "stage": "prototype",
+      "demo": "demo/activity.html?type=hotspots",
+      "assets": [
+        "dist/identify-hotspots.html"
+      ],
+      "appBuilderTemplate": null,
+      "tutorialsLesson": null
+    },
+    {
+      "id": "text-identification",
+      "title": "Text identification",
+      "description": "Select authored words, code tokens or worked-solution lines.",
+      "implementation": "Native web component",
+      "stage": "prototype",
+      "demo": "demo/text-identification.html",
+      "assets": [
+        "src/text-identification.js",
+        "dist/text-identification.html"
+      ],
+      "appBuilderTemplate": null,
+      "tutorialsLesson": null
     }
   ]
 }

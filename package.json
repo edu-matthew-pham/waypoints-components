@@ -2,12 +2,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node tools/build-reading-widget.mjs && node tools/build-number-line.mjs && node tools/build-image-dropzone.mjs && node tools/build-probability-trials.mjs && node tools/build-sheet-grid.mjs && node tools/build-compare-image.mjs && node tools/build-timeline.mjs",
+    "build": "node tools/build-reading-widget.mjs && node tools/build-number-line.mjs && node tools/build-image-dropzone.mjs && node tools/build-probability-trials.mjs && node tools/build-sheet-grid.mjs && node tools/build-compare-image.mjs && node tools/build-timeline.mjs && node tools/build-identify-hotspots.mjs && node tools/build-text-identification.mjs",
     "test": "node --test test/*.test.mjs",
-    "test:browser": "node test/number-line.browser.mjs && node test/number-line-embed.browser.mjs && node test/image-dropzone.browser.mjs && node test/probability-trials.browser.mjs && node test/probability-trials-embed.browser.mjs && node test/sheet-grid.browser.mjs && node test/sheet-grid-embed.browser.mjs && node test/catalog.browser.mjs && node test/compare-image.browser.mjs && node test/timeline.browser.mjs"
+    "test:browser": "node test/number-line.browser.mjs && node test/number-line-embed.browser.mjs && node test/image-dropzone.browser.mjs && node test/probability-trials.browser.mjs && node test/probability-trials-embed.browser.mjs && node test/sheet-grid.browser.mjs && node test/sheet-grid-embed.browser.mjs && node test/catalog.browser.mjs && node test/compare-image.browser.mjs && node test/timeline.browser.mjs && node test/identify-hotspots.browser.mjs && node test/text-identification.browser.mjs"
   },
   "devDependencies": {
     "@haxtheweb/a11y-compare-image": "26.12.0",
+    "@haxtheweb/identify-hotspots": "26.12.0",
     "@haxtheweb/image-dropzone": "26.12.0",
     "@haxtheweb/reading-analysis": "26.12.0",
     "@haxtheweb/simple-icon": "26.12.0",
@@ -19,5 +20,5 @@
     "jsxgraph": "1.14.0"
   },
   "name": "@learning-waypoints/components",
-  "version": "0.8.0"
+  "version": "0.9.0"
 }

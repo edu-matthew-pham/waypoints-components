@@ -1,0 +1,12 @@
+{
+  "title":"Switch symbols",
+  "question":"Find both open switches. Look for a gap between the contacts.",
+  "alt":"Four switch symbols arranged in a grid. A, top left, has a raised arm; B, top right, has a straight joined arm; C, bottom left, has a straight joined arm; D, bottom right, has a raised arm.",
+  "maxMisses":2,
+  "regions":[
+    {"label":"Switch A","correct":true,"x":4,"y":6,"width":44,"height":40},
+    {"label":"Switch B","correct":false,"x":52,"y":6,"width":44,"height":40},
+    {"label":"Switch C","correct":false,"x":4,"y":53,"width":44,"height":40},
+    {"label":"Switch D","correct":true,"x":52,"y":53,"width":44,"height":40}
+  ]
+}

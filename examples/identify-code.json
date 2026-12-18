@@ -1,0 +1,61 @@
+{
+  "question": "Select every occurrence of a variable name in this Python code.",
+  "style": "code",
+  "parts": [
+    {
+      "text": "score",
+      "selectable": true,
+      "correct": true
+    },
+    {
+      "text": " = "
+    },
+    {
+      "text": "0",
+      "selectable": true
+    },
+    {
+      "text": "\n"
+    },
+    {
+      "text": "score",
+      "selectable": true,
+      "correct": true
+    },
+    {
+      "text": " = "
+    },
+    {
+      "text": "score",
+      "selectable": true,
+      "correct": true
+    },
+    {
+      "text": " + "
+    },
+    {
+      "text": "1",
+      "selectable": true
+    },
+    {
+      "text": "\n"
+    },
+    {
+      "text": "print",
+      "selectable": true
+    },
+    {
+      "text": "("
+    },
+    {
+      "text": "score",
+      "selectable": true,
+      "correct": true
+    },
+    {
+      "text": ")"
+    }
+  ],
+  "hint": "Look for the names that hold values, rather than the function name or literal numbers.",
+  "explain": "Correct. score is the variable, 0 and 1 are literal numbers, and print is a built-in function."
+}

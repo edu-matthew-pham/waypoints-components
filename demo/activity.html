@@ -16,6 +16,12 @@ try{
     const bytes=new Uint8Array(await get('../examples/lever-labelling.svg','arrayBuffer'));
     config.src='data:image/svg+xml;base64,'+btoa(String.fromCharCode(...bytes));
     document.querySelector('#intro').textContent='Identify effort, pivot and load on the original schematic.';
+  }else if(type==='hotspots'){
+    title='Find the open switches';file='identify-hotspots';marker='__WP_IDENTIFY_HOTSPOTS_CONFIG__';
+    config=await get('../examples/open-switches.json','json');
+    const bytes=new Uint8Array(await get('../examples/open-switches.svg','arrayBuffer'));
+    config.src='data:image/svg+xml;base64,'+btoa(String.fromCharCode(...bytes));
+    document.querySelector('#intro').textContent='Inspect the four switch symbols, then identify the two open switches.';
   }else if(type==='comparison'){
     title='Before and after a storm';file='compare-image';marker='__WP_COMPARE_CONFIG__';
     config=await get('../examples/storm-comparison.json','json');

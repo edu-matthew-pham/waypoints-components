@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Text identification</title><style>body{margin:24px auto;max-width:760px;padding:0 12px;font:16px system-ui}h1{font-size:24px}select{font:inherit;padding:8px}label{display:block;margin:12px 0}</style></head><body><a href="index.html">All components</a><h1>Text identification</h1><label>Activity <select><option value="code">Find the variables (Python)</option><option value="maths">Spot the flaw (maths)</option></select></label><wp-text-identification></wp-text-identification><script type="module">
+import {registerTextIdentification} from '../src/text-identification.js';
+registerTextIdentification();
+const el=document.querySelector('wp-text-identification'),select=document.querySelector('select');
+async function load(){const chosen=select.value;const r=await fetch('../examples/identify-'+chosen+'.json');const config=await r.json();if(select.value===chosen)el.configure(config);}
+select.addEventListener('change',load);await load();
+</script></body></html>

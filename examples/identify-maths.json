@@ -1,0 +1,33 @@
+{
+  "question": "Select the first incorrect line in this worked solution.",
+  "parts": [
+    {
+      "text": "3(x + 2) = 15",
+      "selectable": true
+    },
+    {
+      "text": "\n"
+    },
+    {
+      "text": "3x + 2 = 15",
+      "selectable": true,
+      "correct": true
+    },
+    {
+      "text": "\n"
+    },
+    {
+      "text": "3x = 13",
+      "selectable": true
+    },
+    {
+      "text": "\n"
+    },
+    {
+      "text": "x = 13/3",
+      "selectable": true
+    }
+  ],
+  "hint": "Look at where the brackets were expanded. Which term was not multiplied by 3?",
+  "explain": "Correct. 3 must multiply both x and 2, so the second line should be 3x + 6 = 15."
+}

@@ -30,6 +30,18 @@ try{
       else if(c.id==='probability-trials'){const w=p.locator('wp-probability-trials');await w.getByRole('button',{name:'Run 10',exact:true}).click();assert.equal(await w.evaluate(e=>e.state.trials),10);}
       else if(c.id==='sheet-grid'){const w=p.locator('wp-sheet-grid');await w.locator('[data-cell="B2"]').press('Enter');await w.getByRole('textbox').fill('6');await w.getByRole('textbox').press('Enter');assert.equal(await w.locator('[data-cell="D2"]').textContent(),'15');}
       else if(c.id==='timeline'){const w=p.locator('wp-timeline');await w.getByRole('button',{name:'Next'}).click();assert.equal(await w.evaluate(e=>e.state.index),1);assert.equal(await w.evaluate(e=>e.scrollWidth<=e.clientWidth),true);}
+      else if(c.id==='identify-hotspots'){
+        const stage=p.frameLocator('iframe').locator('#stage');await stage.waitFor();await stage.locator('img').evaluate(img=>img.decode());
+        for(const [x,y] of [[.26,.26],[.74,.73]]){const b=await stage.boundingBox();await stage.click({position:{x:b.width*x,y:b.height*y}});}
+        await p.waitForFunction(()=>document.querySelector('[role=status]').textContent==='Correct');
+      }
+      else if(c.id==='text-identification'){
+        const w=p.locator('wp-text-identification');await w.getByRole('button',{name:'score',exact:true}).first().waitFor();
+        for(const b of await w.getByRole('button',{name:'score',exact:true}).all())await b.press('Enter');
+        await w.getByRole('button',{name:'Check answer'}).click();assert.equal(await w.evaluate(e=>e.state.correct),true);
+        await p.locator('select').selectOption('maths');await w.getByRole('button',{name:'3x + 2 = 15',exact:true}).click();
+        await w.getByRole('button',{name:'Check answer'}).click();assert.equal(await w.evaluate(e=>e.state.correct),true);
+      }
       else if(c.id==='reading-analysis'){
         const f=p.frameLocator('iframe');await f.locator('.reading .ra-t').filter({hasText:'A drip system'}).press('Enter');await f.locator('simple-toolbar-button#check').locator('button').press('Enter');await p.waitForFunction(()=>document.querySelector('[role=status]').textContent==='Correct');
       }else if(c.id==='image-dropzone'){
