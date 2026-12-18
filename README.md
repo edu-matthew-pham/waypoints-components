@@ -2,9 +2,15 @@
 
 Host-independent educational components for Learning Waypoints. App Builder and Tutorials own their own adapters, configuration, learning content, and distribution. Components do not depend on either host.
 
+## Version 0.5.0: native probability trials prototype
+
+- `src/probability-trials.js`: dependency-free `wp-probability-trials`. Call `registerProbabilityTrials()` and configure the element with `{outcomes:["1","2","3","4","5","6"], target:["2","4","6"], locked:false, seed:null}`. Distinct 2–12 equally likely outcomes, target event A, optional locked selection, optional deterministic seed for clips/tests. Run 1/10/100/1000 trials; changing event A resets accumulated observations, so frequencies are never mixed across events.
+- `state` returns outcomes, target, counts, trials, successes, probability and relativeFrequency (null before trials). `runTrials(n)` and `reset()` expose the same actions; `trial-change` reports the state after user or explicit programmatic actions. The pure `createTrials` model can be independently tested. No storage or network.
+- See `demo/probability-trials.html`. The native controls support touch and keyboard. This is the fair single-stage subset of Tutorials' `events` board, adapting its seeded RNG; not a migration of two-stage sample spaces, trees, weighted outcomes or complements. Hosts still pin 0.4.0; a small host adapter and Embed distribution are next. Classroom and full accessibility tests outstanding.
+
 ## Version 0.4.0: HAX image labelling pilot
 
-- `dist/image-dropzone.html`: optional sandboxed HAX Image Dropzone 26.12.0 (Apache-2.0). Build as above and replace `__WP_IMAGE_DROPZONE_CONFIG__` with escaped JSON. Use `title`, `question`, `alt`, `src` (local `data:image/...` only) and `labels`: `{label, zone, x, y, width, height}` (percent coordinates); omit zone and coordinates for a distractor. Sends `attempts`, `correct`, `result`; accepts `retry: true`. The sandbox blocks network and storage; only primitive results cross the bridge, not xAPI records or student selections.
+- `dist/image-dropzone.html`: optional sandboxed HAX Image Dropzone 26.12.0 (Apache-2.0). Build with `npm ci && npm run build` and replace `__WP_IMAGE_DROPZONE_CONFIG__` with escaped JSON. Use `title`, `question`, `alt`, `src` (local `data:image/...` only) and `labels`: `{label, zone, x, y, width, height}` (percent coordinates); omit zone and coordinates for a distractor. Sends `attempts`, `correct`, `result`; accepts `retry: true`. The sandbox blocks network and storage; only primitive results cross the bridge, not xAPI records or student selections.
 - `examples/lever-labelling.json` and `.svg` form an original engineering schematic example. Encode the SVG as a data image for the `src` property. The pilot checks HAX's keyboard and touch placement, retry/feedback and isolation; it is not yet a general authoring UI or integrated host activity. English only; local fonts/icons are bundled. The generated asset is about 1.2 MB and should remain optional.
 - Reviewed HAX Identify Hotspots at 26.12.0 as a later complement, not a duplicate of image labelling: learners identify regions instead of assigning labels. Both have upstream keyboard flows; image labelling was chosen first for reusable diagrams. No classroom or comprehensive accessibility testing yet.
 
