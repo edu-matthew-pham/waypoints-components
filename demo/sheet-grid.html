@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spreadsheet grid</title>
+<style>body{font:16px system-ui;margin:24px auto;padding:0 12px;max-width:720px}h1{font-size:1.5rem}</style>
+<h1>Materials estimator</h1><p>Change the quantity or unit price. The total updates from the formulas.</p>
+<wp-sheet-grid></wp-sheet-grid>
+<script type="module">
+import {registerSheetGrid} from '../src/sheet-grid.js';
+registerSheetGrid();
+document.querySelector('wp-sheet-grid').configure({cols:4,rows:3,cells:{A1:'Item',B1:'Qty',C1:'Unit $',D1:'Cost $',A2:'Card',B2:'4',C2:'2.5',D2:'=B2*C2',A3:'Total',D3:'=SUM(D2:D2)'},editable:['B2','C2','D2']});
+</script>
+</html>
