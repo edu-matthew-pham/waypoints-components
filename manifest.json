@@ -1,7 +1,7 @@
 {
   "version": "0.10.0",
   "contract": {
-    "catalog.json": "7422976ac1ebb9a942ff88a04b9e089c6bd64d12fc0b839973d63c59bf28265d",
+    "catalog.json": "43258011021617aadcaa51a8a844b6ac42199a35c51bf55fc51ca7b6f542bb8e",
     "src/contract.js": "97a7393891fba7eb89f41d8564bae96b1b0edb5e18b5f5a3a9e54096dc285c37"
   },
   "assets": {

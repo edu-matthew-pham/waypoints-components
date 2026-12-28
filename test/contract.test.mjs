@@ -17,6 +17,7 @@ test('the three interfaces are complete, and their names can be used as messages
     assert.match(f.version, /^\d+\.\d+\.\d+$/, id);
     assert.ok(c.assets.includes(f.file), id);
     assert.match(f.objectName, /^[A-Z][A-Za-z]+$/);
+    assert.ok(f.label && f.hint && f.hint.length < 60);
     assert.ok(f.size.width > 0 && f.size.height > 0);
     for (const list of [f.sends, f.actions]) {
       const names = list.map(m => m.name);

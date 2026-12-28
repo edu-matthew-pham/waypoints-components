@@ -27,6 +27,8 @@
       "tutorialsLesson": "maths/number-7/comparing-integers",
       "interface": {
         "version": "0.10.0",
+        "label": "Number line",
+        "hint": "Move a point along a line you set up.",
         "file": "dist/number-line.html",
         "marker": "__WP_NUMBER_LINE_CONFIG__",
         "objectName": "Line",
@@ -153,6 +155,8 @@
       "tutorialsLesson": "maths/probability-7/many-trials",
       "interface": {
         "version": "0.10.0",
+        "label": "Probability trials",
+        "hint": "Run many trials and compare the results.",
         "file": "dist/probability-trials.html",
         "marker": "__WP_PROBABILITY_CONFIG__",
         "objectName": "Trials",
@@ -348,6 +352,8 @@
       "tutorialsLesson": "history/time-7/dates-and-timelines",
       "interface": {
         "version": "0.10.0",
+        "label": "Timeline",
+        "hint": "Step through events in date order.",
         "file": "dist/timeline.html",
         "marker": "__WP_TIMELINE_CONFIG__",
         "objectName": "Timeline",

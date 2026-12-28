@@ -41,6 +41,7 @@ Number line, Timeline and Probability trials have an `interface` in `catalog.jso
 - `version` is the release where this component last changed. Hosts keep the file for each version they have used, so an app made with it stays the same. `file` and `marker` say which page to use and where its settings go.
 - `settings`: `number` (`min`, `max`, `above`, `whole`, `moreThan` another setting), `text` (`maxLength`, `long`, `optional`), `yesno`, and `list` (`min` and `max` rows, each with `fields`; a field can be `unique`). Every setting has a `default`.
 - `sends` and `actions`: the message names, each with its type and plain words. `atStart` means it is also sent once on loading. An action of type `true` wants the value true.
+- `label` and `hint`: its name and a short line for a picker, in words for students.
 - `size`, `objectName` and `example`: a good starting size, a name for the new object, and settings that make a working component.
 
 `src/contract.js` (pure) reads an interface: `startingSettings`, `checkSettings` and `componentPage`. Vendor it with `catalog.json`; `manifest.json` lists both under `contract`. `test/interfaces.browser.mjs` runs each component against its own entry, so a name or a starting value that isn't true fails the tests.
