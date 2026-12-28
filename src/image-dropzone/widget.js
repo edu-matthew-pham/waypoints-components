@@ -2,8 +2,11 @@
 import '@haxtheweb/image-dropzone/image-dropzone.js';
 import { SimpleIconsetStore } from '@haxtheweb/simple-icon/lib/simple-iconset.js';
 import { attachEmbedAdapter } from '../component-adapter.js';
+import { labellingConfig } from '../from-settings.js';
+import { startOrExplain } from '../show-problem.js';
 for (const [set, icons] of Object.entries(__WP_READING_ICONS__)) SimpleIconsetStore.registerIconset(set, icons);
-const config=JSON.parse(document.getElementById('image-dropzone-config').textContent);
+startOrExplain(()=>{
+const config=labellingConfig(JSON.parse(document.getElementById('image-dropzone-config').textContent),__WP_EXAMPLE__);
 // The shared distribution deliberately accepts only embedded images, never a network URL.
 if (!/^data:image\/(png|jpeg|gif|webp|svg\+xml)[;,]/i.test(config.src)) throw new Error('Use a local embedded image.');
 const activity=document.createElement('image-dropzone');
@@ -20,3 +23,4 @@ attachEmbedAdapter(activity, {
   events:{'question-element-state': detail=>({attempts:detail.attempts,correct:detail.correct,result:detail.correct?'Correct':'Try again'})},
 });
 document.querySelector('main').append(activity);
+});

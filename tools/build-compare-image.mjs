@@ -2,10 +2,11 @@ import { build } from 'esbuild';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const license = readFileSync(new URL('node_modules/@haxtheweb/a11y-compare-image/LICENSE', root), 'utf8');
+const example = name => 'data:image/svg+xml;base64,' + readFileSync(new URL('examples/' + name + '.svg', root)).toString('base64');
 const out = await build({
   entryPoints: [new URL('src/compare-image/widget.js', root).pathname],
   bundle: true, minify: true, format: 'iife', write: false, target: 'es2022', legalComments: 'inline',
-  define: { 'import.meta.url': JSON.stringify('https://offline.invalid/compare-image/widget.js') },
+  define: { __WP_EXAMPLES__: JSON.stringify({ before: example('storm-before'), after: example('storm-after') }), 'import.meta.url': JSON.stringify('https://offline.invalid/compare-image/widget.js') },
 });
 const script = out.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

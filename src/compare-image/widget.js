@@ -2,10 +2,11 @@ import '@haxtheweb/a11y-compare-image/a11y-compare-image.js';
 import { DDDVariables } from '@haxtheweb/d-d-d/lib/DDDStyles.js';
 import { comparisonConfig, normalisePosition } from './config.js';
 import { attachEmbedAdapter } from '../component-adapter.js';
+import { comparisonSettings } from '../from-settings.js';
 
 const root = document.querySelector('main');
 try {
-  const config = comparisonConfig(JSON.parse(document.getElementById('compare-config').textContent));
+  const config = comparisonConfig(comparisonSettings(JSON.parse(document.getElementById('compare-config').textContent), __WP_EXAMPLES__));
   const style = document.createElement('style');
   style.textContent = DDDVariables.cssText + ':root{--ddd-font-primary:system-ui;--ddd-font-secondary:system-ui}';
   document.head.append(style);

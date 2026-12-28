@@ -1,25 +1,30 @@
 {
-  "version": "0.10.0",
+  "version": "0.11.0",
   "contract": {
-    "catalog.json": "43258011021617aadcaa51a8a844b6ac42199a35c51bf55fc51ca7b6f542bb8e",
-    "src/contract.js": "97a7393891fba7eb89f41d8564bae96b1b0edb5e18b5f5a3a9e54096dc285c37"
+    "catalog.json": "5486d726220cbd0e846723ca22671ed2bb1c401c705e7e21bcf91a386dbad21a",
+    "src/contract.js": "456f1b6c7b8d48c89dbae0d7cd59d86dcc485f5c9a2950a08086b79eaf830525"
   },
   "assets": {
     "src/linear-graph.js": "cf35d70a36ce462cb905757889ecd62a5e41c03ef96073a869c2f4eabe0025f7",
-    "dist/reading-analysis.html": "0fdbfdb1f7dd5ef18981f04965afaaa18ec5f649c6737dd0bc89bf26442b8d97",
+    "src/plain-graph.js": "c4beb762d7d70091a1bd87c7487cbff1592a9f787d3e1088f7fba1ce2c0a802b",
+    "dist/linear-graph.html": "57356dfb2b2d021ef6ae47357c048c93d30457a542577d3581867581cd7cf4dd",
     "src/number-line.js": "6d49ce5922887159b464d8eb5c67c18383301196827256663b708e749b12989f",
     "dist/number-line.html": "add8a3ad7f5137b5ceaf5e713ba7196c1315ce628139454110735c78afa3b5f4",
-    "dist/image-dropzone.html": "c681daab7c5b9cc27c4ca3ab0b68b41ad193e703f0ff2fe961152e71a1f7b9cb",
     "src/probability-trials.js": "4b871c900e624d9bd1927ca57987076efc6763445a1e49b5303a8c02f5550258",
     "dist/probability-trials.html": "94848139ed622c78b2bbeb46ae45e69af0552bdb3197211d73b8f3ac1e365de4",
     "src/sheet-grid.js": "4db0b195f53ca234bca704af2163a485e03ccc26b9685abcedd42490776910e4",
     "src/sheet-model.js": "14984b3b06e6072021eb2cdcb55ccc0b9eff43528b4af60baa1a3689dd21e0a7",
-    "dist/sheet-grid.html": "bfb02f7830212e1f0ed17a161673e46e27a9083519762b047ef5684d65065e3f",
-    "dist/compare-image.html": "b7d9351a103c1e9692876867460cf9747f1a248292297f2a268e52969bb5c159",
+    "dist/sheet-grid.html": "698811709859dcf27ac0c3ab6c7e697b7e6be3ce32fc368ac66817ae5a78a7be",
+    "dist/reading-analysis.html": "dead79a28846d818236e8c7e6f4d8f405f3bee0503d2872fe39e0e7c2a59017c",
+    "dist/image-dropzone.html": "f60a272b96f5cd656940f67ff5168ed63b003087cf6ddd38c5344ab56a358fc5",
+    "dist/compare-image.html": "0782cbc255665e3e271012cad5e7e0bfb32e26cf24b35edc2c7d2e262b387686",
     "src/timeline.js": "aad2093bd1472b4c8eedfd51b5991d25cfc366ced58d590dbb3a4ebde9bbd86b",
     "dist/timeline.html": "25e93858ba4e1bcb62f37cd2d71f46d7924f7d790f743e1306de4f5a7481faa9",
-    "dist/identify-hotspots.html": "6bf5e358181465cf427e7d9d22af4d4b2c13a31df947ce26a788a3be82ca88da",
+    "dist/identify-hotspots.html": "19d03fd95d54918d2bc356e43b508cd438e841c6a3da6d6b3724d69c0ded4614",
     "src/text-identification.js": "1bcef62453d6f0677a2e27645d836a165a1f0a9636720a692a63d132f3589611",
-    "dist/text-identification.html": "381485bc07d92686cb34569dac6fc1a76c88f0f97d429c31a9df98f6dab7efdd"
+    "dist/text-identification.html": "cc88d8f9d66caf6ad2aedc893b34bcd6414f3e624756fefed805e3e222668316",
+    "src/viewer-3d.js": "fc4588479cd34c810155805ac23950582f549d31e48a0f25da008cdb0e5b0948",
+    "src/viewer-3d-model.js": "37d855eb064da3e8124314ee1118d36e2e416d1fc8662d57cbba8e2995101c7e",
+    "dist/viewer-3d.html": "0e6d5e2dc711e8ba38392699fa6d8ea3facf697fe61be5f44c290adf2a247390"
   }
 }

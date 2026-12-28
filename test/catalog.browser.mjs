@@ -13,7 +13,7 @@ const server=http.createServer(async(req,res)=>{
 await new Promise(r=>server.on('listening',r));const origin='http://localhost:'+server.address().port;
 let browser;
 try{
-  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   for(const width of [1280,390]){
     const p=await browser.newPage({viewport:{width,height:900}}),errors=[],external=[];
     p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin))external.push(r.url());});
@@ -30,6 +30,7 @@ try{
       else if(c.id==='probability-trials'){const w=p.locator('wp-probability-trials');await w.getByRole('button',{name:'Run 10',exact:true}).click();assert.equal(await w.evaluate(e=>e.state.trials),10);}
       else if(c.id==='sheet-grid'){const w=p.locator('wp-sheet-grid');await w.locator('[data-cell="B2"]').press('Enter');await w.getByRole('textbox').fill('6');await w.getByRole('textbox').press('Enter');assert.equal(await w.locator('[data-cell="D2"]').textContent(),'15');}
       else if(c.id==='timeline'){const w=p.locator('wp-timeline');await w.getByRole('button',{name:'Next'}).click();assert.equal(await w.evaluate(e=>e.state.index),1);assert.equal(await w.evaluate(e=>e.scrollWidth<=e.clientWidth),true);}
+      else if(c.id==='viewer-3d'){await p.frameLocator('iframe').locator('select').selectOption('Seat');await p.getByText('You chose: Seat').waitFor();}
       else if(c.id==='identify-hotspots'){
         const stage=p.frameLocator('iframe').locator('#stage');await stage.waitFor();await stage.locator('img').evaluate(img=>img.decode());
         for(const [x,y] of [[.26,.26],[.74,.73]]){const b=await stage.boundingBox();await stage.click({position:{x:b.width*x,y:b.height*y}});}

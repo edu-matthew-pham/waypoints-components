@@ -28,7 +28,7 @@ const haxLicense = readFileSync(packageFile('identify-hotspots', 'LICENSE'), 'ut
 const out = await build({
   entryPoints: [new URL('src/identify-hotspots/widget.js', root).pathname],
   bundle: true, minify: true, format: 'esm', write: false, target: 'es2022', legalComments: 'inline',
-  define: { __WP_READING_ICONS__: JSON.stringify(icons), 'import.meta.url': JSON.stringify('https://offline.invalid/identify-hotspots/widget.js') },
+  define: { __WP_EXAMPLE__: JSON.stringify('data:image/svg+xml;base64,' + readFileSync(new URL('examples/open-switches.svg', root)).toString('base64')), __WP_READING_ICONS__: JSON.stringify(icons), 'import.meta.url': JSON.stringify('https://offline.invalid/identify-hotspots/widget.js') },
 });
 const script = out.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
