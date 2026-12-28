@@ -20,3 +20,5 @@ attachEmbedAdapter(el, {
   },
 });
 document.querySelector('main').append(el);
+// Say where the point starts, so a host can use the value before anyone moves it.
+el.dispatchEvent(new CustomEvent('value-reported', { detail: { value: el.value } }));

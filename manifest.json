@@ -1,13 +1,17 @@
 {
-  "version": "0.9.1",
+  "version": "0.10.0",
+  "contract": {
+    "catalog.json": "7422976ac1ebb9a942ff88a04b9e089c6bd64d12fc0b839973d63c59bf28265d",
+    "src/contract.js": "97a7393891fba7eb89f41d8564bae96b1b0edb5e18b5f5a3a9e54096dc285c37"
+  },
   "assets": {
     "src/linear-graph.js": "cf35d70a36ce462cb905757889ecd62a5e41c03ef96073a869c2f4eabe0025f7",
     "dist/reading-analysis.html": "0fdbfdb1f7dd5ef18981f04965afaaa18ec5f649c6737dd0bc89bf26442b8d97",
     "src/number-line.js": "6d49ce5922887159b464d8eb5c67c18383301196827256663b708e749b12989f",
-    "dist/number-line.html": "2175b8316f21773869786d8115daddef7071a14ce34f2b23504296dbaed83518",
+    "dist/number-line.html": "add8a3ad7f5137b5ceaf5e713ba7196c1315ce628139454110735c78afa3b5f4",
     "dist/image-dropzone.html": "c681daab7c5b9cc27c4ca3ab0b68b41ad193e703f0ff2fe961152e71a1f7b9cb",
     "src/probability-trials.js": "4b871c900e624d9bd1927ca57987076efc6763445a1e49b5303a8c02f5550258",
-    "dist/probability-trials.html": "c50dbeea6e4adc6be9061f67dbdd8bf09ac5d90887a5f40b305b89d75f0ab9bc",
+    "dist/probability-trials.html": "94848139ed622c78b2bbeb46ae45e69af0552bdb3197211d73b8f3ac1e365de4",
     "src/sheet-grid.js": "4db0b195f53ca234bca704af2163a485e03ccc26b9685abcedd42490776910e4",
     "src/sheet-model.js": "14984b3b06e6072021eb2cdcb55ccc0b9eff43528b4af60baa1a3689dd21e0a7",
     "dist/sheet-grid.html": "bfb02f7830212e1f0ed17a161673e46e27a9083519762b047ef5684d65065e3f",
