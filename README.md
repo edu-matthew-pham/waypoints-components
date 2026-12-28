@@ -22,17 +22,31 @@ The goal is portable building blocks for learning **and** for students creating 
 
 The next broader review should consider general-purpose components for student-created apps, not just educational activities. Investigate candidates before committing to new dependencies, and use representative templates/lessons to demonstrate genuinely reusable behaviour.
 
-### Discoverability for people and AI (proposed)
+### Discoverability for people and AI
 
-The current `catalog.json` describes demos, assets and host examples; it is not yet a complete programmable interface schema. Evolve it with versioned IDs, typed configuration (defaults/limits), public properties, actions and events with payload types, required optional assets, and compact examples. App Builder can use the same metadata for an insert/configure picker and for its Event Text prompt, checker and agent API. Tutorials can use the documented contracts through its board adapters. An agent should be able to select and compose a tested component without inventing HTML/JavaScript or undocumented messages, and a student should be able to do the equivalent visually.
+`catalog.json` has a full interface for three components (see Component interfaces); the others still only have demos, assets and host examples. Extend it to them with versioned IDs, typed configuration (defaults/limits), public properties, actions and events with payload types, required optional assets, and compact examples. App Builder can use the same metadata for an insert/configure picker and for its Event Text prompt, checker and agent API. Tutorials can use the documented contracts through its board adapters. An agent should be able to select and compose a tested component without inventing HTML/JavaScript or undocumented messages, and a student should be able to do the equivalent visually.
 
-Prefer optional Embed for specialised self-contained UIs, and dedicated native extensions only when deeper host integration warrants it. Keep the library host-independent, with no requirement to rewrite the host's working Core. The picker and machine-readable contract are a proposal, not yet implemented; start with a few working components and validate both human and agent paths. See [App Builder roadmap](https://github.com/edu-matthew-pham/waypoints-tools/blob/main/app-builder/ROADMAP.md).
+Prefer optional Embed for specialised self-contained UIs, and dedicated native extensions only when deeper host integration warrants it. Keep the library host-independent, with no requirement to rewrite the host's working Core. The contract is implemented for three components; the App Builder picker uses it first, and AI-assisted creation comes after. See [App Builder roadmap](https://github.com/edu-matthew-pham/waypoints-tools/blob/main/app-builder/ROADMAP.md).
 
 A future Tutorials Web Components course is proposed in the [Code roadmap](https://github.com/edu-matthew-pham/waypoints-tutorials/blob/main/roadmap/code.md): use, configure, connect, author and then consider Lit. No course implementation is implied.
 
 ## Explore the components
 
 After cloning the repository, run `npm ci`, `npm run build`, then serve the repository over HTTP (for example `python -m http.server 8000`). Open `http://localhost:8000/demo/` for all ten independent demos (including prototypes). The lightweight `catalog.json` maps component IDs to demos, versioned assets and, once integrated, the corresponding App Builder templates and Tutorials lessons, without requiring either host at runtime. Tutorials integration links may not be live until the next whole-site publish.
+
+## Component interfaces (0.10.0)
+
+Number line, Timeline and Probability trials have an `interface` in `catalog.json`: everything a host needs to offer the component without its own code. App Builder's picker is the first user.
+
+- `version` is the release where this component last changed. Hosts keep the file for each version they have used, so an app made with it stays the same. `file` and `marker` say which page to use and where its settings go.
+- `settings`: `number` (`min`, `max`, `above`, `whole`, `moreThan` another setting), `text` (`maxLength`, `long`, `optional`), `yesno`, and `list` (`min` and `max` rows, each with `fields`; a field can be `unique`). Every setting has a `default`.
+- `sends` and `actions`: the message names, each with its type and plain words. `atStart` means it is also sent once on loading. An action of type `true` wants the value true.
+- `label` and `hint`: its name and a short line for a picker, in words for students.
+- `size`, `objectName` and `example`: a good starting size, a name for the new object, and settings that make a working component.
+
+`src/contract.js` (pure) reads an interface: `startingSettings`, `checkSettings` and `componentPage`. Vendor it with `catalog.json`; `manifest.json` lists both under `contract`. `test/interfaces.browser.mjs` runs each component against its own entry, so a name or a starting value that isn't true fails the tests.
+
+New in this release: Number line and Probability trials send their values once at the start, as Timeline did. Probability trials also takes outcomes as `{ label, counts }` rows; the older `outcomes` and `target` lists still work.
 
 ## Version 0.5.0: native probability trials prototype
 
