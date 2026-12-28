@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D viewer</title>
+<style>body{font:16px system-ui;margin:24px auto;padding:0 12px;max-width:760px}h1{font-size:24px}iframe{border:0;width:100%;height:480px}label{display:block;margin:12px 0}</style>
+</head><body><a href="index.html">All components</a><h1>3D viewer</h1><p>Drag to turn the chair, or click a part. You can also open your own .glb file. It stays on this device.</p>
+<iframe sandbox="allow-scripts" title="3D viewer"></iframe><label>Open a model (.glb) <input type="file" accept=".glb"></label><p role="status"></p>
+<script type="module">
+import {startingSettings,withFiles,componentPage} from '../src/contract.js';
+const frame=document.querySelector('iframe'),status=document.querySelector('[role=status]');
+try{
+  const face=(await (await fetch('../catalog.json')).json()).components.find(c=>c.id==='viewer-3d').interface;
+  const r=await fetch('../'+face.file);if(!r.ok)throw Error('Build the repository first.');
+  const html=await r.text(),settings=startingSettings(face);
+  addEventListener('message',e=>{if(e.source===frame.contentWindow&&e.data?.name==='part')status.textContent=e.data.value?'You chose: '+e.data.value:'';});
+  frame.srcdoc=componentPage(face,html,settings);
+  document.querySelector('input').addEventListener('change',e=>{
+    const file=e.target.files[0];if(!file)return;const read=new FileReader();
+    read.onload=()=>{frame.srcdoc=componentPage(face,html,withFiles(face,{...settings,title:file.name,model:file.name},{model:read.result}));};
+    read.readAsDataURL(new Blob([file],{type:'model/gltf-binary'}));
+  });
+}catch(e){status.textContent=e.message;}
+</script></body></html>

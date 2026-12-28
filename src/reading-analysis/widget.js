@@ -3,12 +3,16 @@ import '@haxtheweb/reading-analysis/reading-analysis.js';
 import { componentIds } from '@haxtheweb/user-action/lib/xapi.js';
 import { SimpleIconsetStore } from '@haxtheweb/simple-icon/lib/simple-iconset.js';
 import { attachEmbedAdapter } from '../component-adapter.js';
+import { readingConfig } from '../from-settings.js';
+import { startOrExplain } from '../show-problem.js';
+import { sentenceRanges } from '@haxtheweb/reading-analysis/lib/reading-segments.js';
 
 // Inline icons supplied at build time, using HAX's own icon registry.
 for (const [set, icons] of Object.entries(__WP_READING_ICONS__)) {
   SimpleIconsetStore.registerIconset(set, icons);
 }
-const config = JSON.parse(document.getElementById('reading-config').textContent);
+startOrExplain(() => {
+const config = readingConfig(JSON.parse(document.getElementById('reading-config').textContent), s => sentenceRanges(s, 'en').length);
 const passage = document.createElement('reading-analysis');
 passage.setAttribute('question', config.question);
 passage.setAttribute('mode', 'one');
@@ -33,3 +37,4 @@ attachEmbedAdapter(passage, {
   }) },
 });
 document.querySelector('main').append(passage);
+});

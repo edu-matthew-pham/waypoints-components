@@ -24,19 +24,19 @@ The next broader review should consider general-purpose components for student-c
 
 ### Discoverability for people and AI
 
-`catalog.json` has a full interface for three components (see Component interfaces); the others still only have demos, assets and host examples. Extend it to them with versioned IDs, typed configuration (defaults/limits), public properties, actions and events with payload types, required optional assets, and compact examples. App Builder can use the same metadata for an insert/configure picker and for its Event Text prompt, checker and agent API. Tutorials can use the documented contracts through its board adapters. An agent should be able to select and compose a tested component without inventing HTML/JavaScript or undocumented messages, and a student should be able to do the equivalent visually.
+`catalog.json` has a full interface for every component (see Component interfaces). A host can use it for an insert/configure picker and for its text format, prompt and checker, as App Builder does. Tutorials can use the same contracts through its board adapters. An agent should be able to select and compose a tested component without inventing HTML/JavaScript or undocumented messages, and a student should be able to do the equivalent visually.
 
-Prefer optional Embed for specialised self-contained UIs, and dedicated native extensions only when deeper host integration warrants it. Keep the library host-independent, with no requirement to rewrite the host's working Core. The contract is implemented for three components; the App Builder picker uses it first, and AI-assisted creation comes after. See [App Builder roadmap](https://github.com/edu-matthew-pham/waypoints-tools/blob/main/app-builder/ROADMAP.md).
+Prefer optional Embed for specialised self-contained UIs, and dedicated native extensions only when deeper host integration warrants it. Keep the library host-independent, with no requirement to rewrite the host's working Core. App Builder's picker was the contract's first user. See [App Builder roadmap](https://github.com/edu-matthew-pham/waypoints-tools/blob/main/app-builder/ROADMAP.md).
 
 A future Tutorials Web Components course is proposed in the [Code roadmap](https://github.com/edu-matthew-pham/waypoints-tutorials/blob/main/roadmap/code.md): use, configure, connect, author and then consider Lit. No course implementation is implied.
 
 ## Explore the components
 
-After cloning the repository, run `npm ci`, `npm run build`, then serve the repository over HTTP (for example `python -m http.server 8000`). Open `http://localhost:8000/demo/` for all ten independent demos (including prototypes). The lightweight `catalog.json` maps component IDs to demos, versioned assets and, once integrated, the corresponding App Builder templates and Tutorials lessons, without requiring either host at runtime. Tutorials integration links may not be live until the next whole-site publish.
+After cloning the repository, run `npm ci`, `npm run build`, then serve the repository over HTTP (for example `python -m http.server 8000`). Open `http://localhost:8000/demo/` for all eleven independent demos (including prototypes). The lightweight `catalog.json` maps component IDs to demos, versioned assets and, once integrated, the corresponding App Builder templates and Tutorials lessons, without requiring either host at runtime. Tutorials integration links may not be live until the next whole-site publish.
 
 ## Component interfaces (0.10.0)
 
-Number line, Timeline and Probability trials have an `interface` in `catalog.json`: everything a host needs to offer the component without its own code. App Builder's picker is the first user.
+Every component has an `interface` in `catalog.json` (Number line, Timeline and Probability trials since 0.10.0, the rest since 0.11.0): everything a host needs to offer the component without its own code. App Builder's picker is the first user.
 
 - `version` is the release where this component last changed. Hosts keep the file for each version they have used, so an app made with it stays the same. `file` and `marker` say which page to use and where its settings go.
 - `settings`: `number` (`min`, `max`, `above`, `whole`, `moreThan` another setting), `text` (`maxLength`, `long`, `optional`), `yesno`, and `list` (`min` and `max` rows, each with `fields`; a field can be `unique`). Every setting has a `default`.
@@ -47,6 +47,27 @@ Number line, Timeline and Probability trials have an `interface` in `catalog.jso
 `src/contract.js` (pure) reads an interface: `startingSettings`, `checkSettings` and `componentPage`. Vendor it with `catalog.json`; `manifest.json` lists both under `contract`. `test/interfaces.browser.mjs` runs each component against its own entry, so a name or a starting value that isn't true fails the tests.
 
 New in this release: Number line and Probability trials send their values once at the start, as Timeline did. Probability trials also takes outcomes as `{ label, counts }` rows; the older `outcomes` and `target` lists still work.
+
+## 3D viewer and the other interfaces (0.11.0)
+
+**3D viewer** (`src/viewer-3d.js`, `dist/viewer-3d.html`, about 615 KB, so load it only when it's used). People turn a model, zoom, look from the front, side or top, and choose a part, with a pointer, touch or the keyboard.
+
+- The model is made from up to 60 parts written as settings (box, ball, cylinder or cone, with a size, a place, a turn, a tilt, a colour and a few words about it), so a model can be made from text alone. Or it is a `.glb` file, whose parts are the objects its maker named.
+- Sends `part` and `view`. Listens for `choose_part`, `set_view`, `colour_part` ("Seat = red"), `hide_part` and `show_part`, enough for a product people can configure or an assembly they take apart.
+- Built on Three.js 0.183.0 (MIT) rather than model-viewer (see the probe below): its GLB loader needs no WebAssembly, so the page keeps a strict policy with only `data:` and `blob:` addresses. Files compressed with Draco, Meshopt or KTX2 are refused, with a message saying what to do. Animations in a file don't play.
+- Without WebGL it says so, and parts can still be chosen from the list. It draws only when something changes, and doesn't spin for people who ask for less motion.
+- Tested in headless Chromium with software graphics. Not tested: a real phone or tablet, Safari, Firefox, large files, a screen reader.
+
+**The other seven** now have interfaces too, with flat settings a form or a line of text can hold (`src/from-settings.js` turns them into each component's own configuration, and the older configurations still work):
+
+- New setting types: `choice` (`options`), `colour` (a hex colour or a common name), and `picture` and `model`, whose value is a name the host looks up. `filesIn` and `withFiles` in `src/contract.js` swap those names for base64 `data:` URLs just before `componentPage`. An empty picture shows the component's own example. A yes or no in a list can have `ticks: [least, most]`. A field marked `quiet` needn't be written out while it has its default.
+- Spreadsheet: a row is `Paint | 3 | =B2*2`, or cells pasted from a spreadsheet. It sends one `answer` cell, and `set_cell` takes "B2 = 6".
+- Text identification: `[[ ]]` goes around each part people can choose, and `[[ |right]]` around the right ones.
+- Reading evidence: one sentence in each row. Image labelling and Image hotspots: a box for each place, in percent of the picture. Drawing the boxes on the picture would need an editor in the host.
+- Slope explorer is Linear graph in a page of its own (`dist/linear-graph.html`, 7 KB). It draws with `src/plain-graph.js`, because JSXGraph would add about 1 MB. Hosts that have JSXGraph still pass it to `registerLinearGraph`.
+- Settings that can't work show a message on the page instead of a blank one.
+
+After a build, `node tools/manifest.mjs` refreshes the hashes in `manifest.json`.
 
 ## Version 0.5.0: native probability trials prototype
 
@@ -126,7 +147,7 @@ The existing Tutorials `bug` check already supports one or several fault lines, 
 
 Use the design direction above to prioritise distinctive capabilities for learner-created apps, with an educational example where useful. These are investigations, not adopted dependencies.
 
-- [Google model-viewer](https://github.com/google/model-viewer) (Apache-2.0): interactive glTF/GLB models for product showcases, CAD/robotics galleries and visual explanations. First candidate: local uncompressed GLB, camera controls, named annotations/hotspots and programmatic camera actions; no AR, remote model URLs or external decoders initially. Check WebGL, fallback and the actual bundle footprint before integrating.
+- [Google model-viewer](https://github.com/google/model-viewer) (Apache-2.0): interactive glTF/GLB models for product showcases, CAD/robotics galleries and visual explanations. Done another way in 0.11.0 (3D viewer, on Three.js). The original plan: local uncompressed GLB, camera controls, named annotations/hotspots and programmatic camera actions; no AR, remote model URLs or external decoders initially. Check WebGL, fallback and the actual bundle footprint before integrating.
 - [Perspective](https://perspective-dev.github.io/): interactive data exploration and aggregation; compare value beyond the existing sheet and App Builder charts, particularly its worker/Wasm requirements and package footprint.
 - [Media Chrome](https://github.com/muxinc/media-chrome): composable media controls; compare current upstream guidance and native audio/video controls before adopting.
 - [html-midi-player](https://github.com/cifkao/html-midi-player): MIDI file playback and visualisation (not live Jam Pad performance); assess soundfont and runtime dependencies, offline footprint and browser audio permissions.

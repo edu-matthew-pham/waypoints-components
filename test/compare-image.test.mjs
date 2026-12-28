@@ -5,7 +5,7 @@ const good = {src:'data:image/png;base64,AAAA',alt:'A small slope'};
 test('comparison config accepts only bounded local images with alternative text',()=>{
   assert.equal(comparisonConfig({before:good,after:good,position:80.4}).position,80);
   assert.equal(comparisonConfig({before:good,after:good,mode:'fade'}).opacity,true);
-  for (const src of ['https://example.com/a.png','data:text/html;base64,AAAA','data:image/png;base64,AA"AA','data:image/png;base64,'+'A'.repeat(2_000_000)]) {
+  for (const src of ['https://example.com/a.png','data:text/html;base64,AAAA','data:image/png;base64,AA"AA','data:image/png;base64,'+'A'.repeat(8000000)]) {
     assert.throws(()=>comparisonConfig({before:{...good,src},after:good}));
   }
   assert.throws(()=>comparisonConfig({before:{...good,alt:'  '},after:good}));

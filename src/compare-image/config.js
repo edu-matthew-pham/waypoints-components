@@ -5,7 +5,7 @@ export function normalisePosition(value, fallback = 50) {
 }
 export function comparisonConfig(raw) {
   const image = value => {
-    if (!value || typeof value.src !== 'string' || value.src.length > 2_000_000 ||
+    if (!value || typeof value.src !== 'string' || value.src.length > 8_000_000 ||
         !/^data:image\/(?:png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+/]+={0,2}$/.test(value.src) ||
         typeof value.alt !== 'string' || !value.alt.trim() || value.alt.length > 240) {
       throw new Error('Each image must have local image data and meaningful alternative text.');

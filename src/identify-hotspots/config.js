@@ -1,7 +1,7 @@
 export function validateHotspots(config){
   const text=(v,max)=>typeof v==='string'&&v.trim()&&v.length<=max;
   if(!config||!text(config.alt,1000)||!text(config.question,400)||!text(config.title,120)||
-    typeof config.src!=='string'||config.src.length>2000000||!/^data:image\/(png|jpeg|gif|webp|svg\+xml)[;,]/i.test(config.src))
+    typeof config.src!=='string'||config.src.length>8000000||!/^data:image\/(png|jpeg|gif|webp|svg\+xml)[;,]/i.test(config.src))
     throw Error('Supply a local embedded image, title, alternative text and question.');
   if(!Array.isArray(config.regions)||config.regions.length<1||config.regions.length>16)throw Error('Supply 1–16 regions.');
   const names=new Set();
